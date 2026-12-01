@@ -1,7 +1,1 @@
-{
-  "versionCode": 6,
-  "versionName": "0.6-beta",
-  "apkUrl": "https://github.com/thant1-zin/timeline-tales-audio/releases/download/v0.6-beta/TimelineTalesAudioBook-beta-v6.apk",
-  "notesMy": "စာရင်း မပေါ်တဲ့ error ပြင်ထားပါတယ်။ App ဖွင့်တာနဲ့ အပိုင်းတွေ တန်းပေါ်ပါမယ်။",
-  "notesEn": "Fixes the blank episode list; episodes now appear immediately on launch."
-}
+{"apkUrl":"https://github.com/thant1-zin/timeline-tales-audio/releases/download/v0.7-beta/TimelineTalesAudioBook-beta-v7.apk","notesEn":"Rebuilt from scratch; fixes the blank episode list.","notesMy":"App ကို အစကနေ ပြန်ဆောက်ထားပါတယ်။ စာရင်း မပေါ်တဲ့ error ပြင်ပြီးပါပြီ။","versionCode":7,"versionName":"0.7-beta"}
