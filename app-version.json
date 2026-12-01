@@ -1,1 +1,7 @@
-{"apkUrl":"https://github.com/thant1-zin/timeline-tales-audio/releases/download/v0.5-beta/TimelineTalesAudioBook-beta-v5.apk","notesEn":"Adds the side menu, English/Burmese language switch, Favourites, and in-app update checks.","notesMy":"Menu အသစ်၊ English/မြန်မာ ဘာသာပြောင်းနိုင်ခြင်း၊ Favourites နဲ့ app ထဲကနေ update စစ်နိုင်ခြင်း ပါဝင်ပါတယ်။","versionCode":5,"versionName":"0.5-beta"}
+{
+  "versionCode": 6,
+  "versionName": "0.6-beta",
+  "apkUrl": "https://github.com/thant1-zin/timeline-tales-audio/releases/download/v0.6-beta/TimelineTalesAudioBook-beta-v6.apk",
+  "notesMy": "စာရင်း မပေါ်တဲ့ error ပြင်ထားပါတယ်။ App ဖွင့်တာနဲ့ အပိုင်းတွေ တန်းပေါ်ပါမယ်။",
+  "notesEn": "Fixes the blank episode list; episodes now appear immediately on launch."
+}
