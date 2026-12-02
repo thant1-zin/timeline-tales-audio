@@ -71,13 +71,7 @@
    "youtube": "https://www.youtube.com/watch?v=gbs_epaghr4"
   },
   {
-   "id": 2,
-   "title": "ပုဂံ ရွှေခေတ်နဲ့ ကျဆုံးပုံ",
-   "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၂",
    "audio": "audio/ep2.mp3",
-   "cover": "images/ep2-cover.png",
-   "durationSec": 987,
-   "youtube": "https://www.youtube.com/watch?v=OxZi1OMaJ0o",
    "chapters": [
     {
      "startSec": 0,
@@ -115,15 +109,16 @@
      "startSec": 939,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "images/ep2-cover.png",
+   "durationSec": 987,
+   "id": 2,
+   "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၂",
+   "title": "ပုဂံ ရွှေခေတ်နဲ့ ကျဆုံးပုံ",
+   "youtube": "https://www.youtube.com/watch?v=OxZi1OMaJ0o"
   },
   {
-   "id": 3,
-   "title": "ပင်းယ၊ အင်းဝ၊ ရှမ်းနဲ့ ဟံသာဝတီ ခေတ်",
-   "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၃",
    "audio": "audio/ep3.mp3",
-   "cover": "images/ep3-cover.png",
-   "durationSec": 2252,
    "chapters": [
     {
      "startSec": 0,
@@ -166,15 +161,15 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/ep3-cover.png",
+   "durationSec": 2252,
+   "id": 3,
+   "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၃",
+   "title": "ပင်းယ၊ အင်းဝ၊ ရှမ်းနဲ့ ဟံသာဝတီ ခေတ်",
    "youtube": "https://www.youtube.com/watch?v=_EU2ax4ylNI"
   },
   {
-   "id": 4,
-   "title": "တောင်ငူနဲ့ ဘုရင့်နောင်",
-   "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၄",
    "audio": "audio/ep4.mp3",
-   "cover": "images/ep4-cover.png",
-   "durationSec": 2220,
    "chapters": [
     {
      "startSec": 0,
@@ -216,15 +211,16 @@
      "startSec": 2152,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "images/ep4-cover.png",
+   "durationSec": 2220,
+   "id": 4,
+   "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၄",
+   "title": "တောင်ငူနဲ့ ဘုရင့်နောင်",
+   "youtube": "https://www.youtube.com/watch?v=JnurN-g-kbE"
   },
   {
-   "id": 5,
-   "title": "ညောင်ရမ်းခေတ်နဲ့ အယုဒ္ဓယ",
-   "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၅",
    "audio": "audio/ep5.mp3",
-   "cover": "images/ep5-cover.png",
-   "durationSec": 1970,
    "chapters": [
     {
      "startSec": 0,
@@ -266,7 +262,12 @@
      "startSec": 1916,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "images/ep5-cover.png",
+   "durationSec": 1970,
+   "id": 5,
+   "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၅",
+   "title": "ညောင်ရမ်းခေတ်နဲ့ အယုဒ္ဓယ"
   }
  ],
  "version": 1
