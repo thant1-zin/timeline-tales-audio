@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Timeline Tales Audio Book</title>
-<meta name="description" content="မြန်မာသမိုင်း အသံစာအုပ် — Timeline Tales">
+<meta name="description" content="မြန်မာ့သမိုင်း အသံစာအုပ် — Timeline Tales">
 <style>
   :root{
     --bg:#131009; --surface:#1E1A12; --surface2:#282219; --text:#F4ECDC; --muted:#B8A888;
@@ -203,7 +203,7 @@ function render(){
       d.className = "ep soon";
       const t = document.createElement("div"); t.className = "t";
       const bold = document.createElement("b"); bold.textContent = cs.title;
-      const small = document.createElement("small"); small.textContent = "မြန်မာသမိုင်း • အပိုင်း " + toMM(cs.id);
+      const small = document.createElement("small"); small.textContent = "မြန်မာ့သမိုင်း • အပိုင်း " + toMM(cs.id);
       t.append(bold, small);
       const ic = document.createElement("span"); ic.className = "play-ic"; ic.textContent = "…";
       d.append(t, ic);
@@ -241,7 +241,7 @@ function selectEpisode(ep, autoplay){
   if(autoplay) audio.play().catch(()=>{});
   if("mediaSession" in navigator){
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: ep.title, artist: "Timeline Tales", album: "မြန်မာသမိုင်း Audio Book",
+      title: ep.title, artist: "Timeline Tales", album: "မြန်မာ့သမိုင်း Audio Book",
       artwork: [{src: new URL(ep.cover, location.href).href, sizes: "1280x853", type: "image/png"}]
     });
   }
