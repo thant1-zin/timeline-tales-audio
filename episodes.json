@@ -53,6 +53,7 @@
       "cover": "images/ep1-cover.png",
       "durationSec": 1574,
       "id": 1,
+      "series": "မြန်မာ့သမိုင်း",
       "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၁",
       "title": "ပျူကနေ ပုဂံအထိ",
       "youtube": "https://www.youtube.com/watch?v=gbs_epaghr4"
@@ -100,6 +101,7 @@
       "cover": "images/ep2-cover.png",
       "durationSec": 987,
       "id": 2,
+      "series": "မြန်မာ့သမိုင်း",
       "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၂",
       "title": "ပုဂံ ရွှေခေတ်နဲ့ ကျဆုံးပုံ",
       "youtube": "https://www.youtube.com/watch?v=OxZi1OMaJ0o"
@@ -151,6 +153,7 @@
       "cover": "images/ep3-cover.png",
       "durationSec": 2252,
       "id": 3,
+      "series": "မြန်မာ့သမိုင်း",
       "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၃",
       "title": "ပင်းယ၊ အင်းဝ၊ ရှမ်းနဲ့ ဟံသာဝတီ ခေတ်",
       "youtube": "https://www.youtube.com/watch?v=_EU2ax4ylNI"
@@ -202,6 +205,7 @@
       "cover": "images/ep4-cover.png",
       "durationSec": 2220,
       "id": 4,
+      "series": "မြန်မာ့သမိုင်း",
       "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၄",
       "title": "တောင်ငူနဲ့ ဘုရင့်နောင်",
       "youtube": "https://www.youtube.com/watch?v=JnurN-g-kbE"
@@ -253,6 +257,7 @@
       "cover": "images/ep5-cover.png",
       "durationSec": 1970,
       "id": 5,
+      "series": "မြန်မာ့သမိုင်း",
       "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၅",
       "title": "ညောင်ရမ်းခေတ်နဲ့ အယုဒ္ဓယ",
       "youtube": "https://www.youtube.com/watch?v=HJ9bqlIRG6A"
@@ -304,6 +309,7 @@
       "cover": "images/ep6-cover.png",
       "durationSec": 1935,
       "id": 6,
+      "series": "မြန်မာ့သမိုင်း",
       "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၆",
       "title": "အလောင်းဘုရားနဲ့ ကုန်းဘောင်"
     },
@@ -354,6 +360,7 @@
       "cover": "images/ep7-cover.png",
       "durationSec": 1853,
       "id": 7,
+      "series": "မြန်မာ့သမိုင်း",
       "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၇",
       "title": "အင်္ဂလိပ်-မြန်မာ စစ်ပွဲ သုံးကြိမ်"
     },
@@ -404,8 +411,60 @@
       "cover": "images/ep8-cover.png",
       "durationSec": 1832,
       "id": 8,
+      "series": "မြန်မာ့သမိုင်း",
       "subtitle": "မြန်မာ့သမိုင်း • အပိုင်း ၈",
       "title": "ကိုလိုနီခေတ်နဲ့ လွတ်လပ်ရေး"
+    },
+    {
+      "id": 9,
+      "title": "အနော်ရထာ",
+      "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၁",
+      "series": "မြန်မာ့ ဘုရင်ကြီးများ",
+      "audio": "audio/kings-ep1.mp3",
+      "cover": "images/kings-ep1-cover.png",
+      "durationSec": 1804,
+      "chapters": [
+        {
+          "startSec": 0,
+          "title": "နိဒါန်း"
+        },
+        {
+          "startSec": 100,
+          "title": "အပိုင်း ၁ — မင်းသားဘဝနဲ့ နန်းလုခံရတဲ့ ခမည်းတော်"
+        },
+        {
+          "startSec": 311,
+          "title": "အပိုင်း ၂ — စုက္ကတေးနဲ့ တစ်ဦးချင်း တိုက်ပွဲ"
+        },
+        {
+          "startSec": 504,
+          "title": "အပိုင်း ၃ — စပါးကျီ တည်ဆောက်ခြင်းနဲ့ ဝှမ်း ပေါင်းစည်းရေး"
+        },
+        {
+          "startSec": 701,
+          "title": "အပိုင်း ၄ — သထုံ စစ်ပွဲနဲ့ ပိဋကတ် ခရီး"
+        },
+        {
+          "startSec": 897,
+          "title": "အပိုင်း ၅ — ရှင်အရဟံနဲ့ သာသနာ ပြုပြင်ရေး"
+        },
+        {
+          "startSec": 1111,
+          "title": "အပိုင်း ၆ — သူရဲကောင်း လေးဦးနဲ့ မနူဟာရဲ့ ဘုရား"
+        },
+        {
+          "startSec": 1326,
+          "title": "အပိုင်း ၇ — ဂန္ဓာလ ခရီးနဲ့ သီဟိုဠ် ဆက်ဆံရေး"
+        },
+        {
+          "startSec": 1511,
+          "title": "အပိုင်း ၈ — ကွယ်လွန်ခြင်းနဲ့ မင်းကောင်း စံနမူနာ"
+        },
+        {
+          "startSec": 1723,
+          "title": "နိဂုံး"
+        }
+      ]
     }
   ],
   "version": 1
