@@ -1,1 +1,7 @@
-{"apkUrl": "https://github.com/thant1-zin/timeline-tales-audio/releases/download/v0.10-beta/TimelineTalesAudioBook-beta-v10.apk", "notesEn": "Branding cleanup: removed the subtitle under the app name and the Burmese line on the launch screen; spelling updated to မြန်မာ့သမိုင်း.", "notesMy": "အသွင်ပြင် ရှင်းလင်းမှု: app နာမည်အောက်က စာကြောင်းနဲ့ ဖွင့်ချိန် screen က မြန်မာ စာကြောင်းကို ဖယ်လိုက်ပါတယ်၊ မြန်မာ့သမိုင်း လို့ စာလုံးပေါင်း ပြင်ထားပါတယ်။", "versionCode": 10, "versionName": "0.10-beta"}
+{
+ "versionCode": 11,
+ "versionName": "0.11-beta",
+ "apkUrl": "https://github.com/thant1-zin/timeline-tales-audio/releases/download/v0.11-beta/TimelineTalesAudioBook-beta-v11.apk",
+ "notesMy": "အသစ်: နားထောင်နေတဲ့ အပိုင်းရဲ့ cover ပုံ ပါတဲ့ Spotify ပုံစံ notification — အခန်း ကျော်/ပြန် ခလုတ်တွေနဲ့ lock screen controls ပါပြီ။",
+ "notesEn": "New: Spotify-style playback notification with the playing episode's cover art, chapter skip buttons and lock screen controls."
+}
