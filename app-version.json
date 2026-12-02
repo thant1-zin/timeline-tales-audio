@@ -1,7 +1,1 @@
-{
- "versionCode": 11,
- "versionName": "0.11-beta",
- "apkUrl": "https://github.com/thant1-zin/timeline-tales-audio/releases/download/v0.11-beta/TimelineTalesAudioBook-beta-v11.apk",
- "notesMy": "အသစ်: နားထောင်နေတဲ့ အပိုင်းရဲ့ cover ပုံ ပါတဲ့ Spotify ပုံစံ notification — အခန်း ကျော်/ပြန် ခလုတ်တွေနဲ့ lock screen controls ပါပြီ။",
- "notesEn": "New: Spotify-style playback notification with the playing episode's cover art, chapter skip buttons and lock screen controls."
-}
+{"apkUrl":"https://github.com/thant1-zin/timeline-tales-audio/releases/download/v0.12/TimelineTalesAudioBook-v12.apk","notesEn":"New: playback resumes where you left off; sleep timer can stop at the end of the episode; full English interface; cleaner player screen; the app name now shows in full.","notesMy":"အသစ်: ရပ်ထားတဲ့ နေရာကနေ ပြန် ဆက်နားထောင်လို့ရပြီ။ Sleep timer မှာ အပိုင်း အဆုံးမှာ ရပ်တဲ့ ရွေးချယ်မှု ပါပြီ။ English စာ အပြည့်အစုံ သုံးလို့ရပြီ။ Player screen ပို သန့်ရှင်းလာပြီ။ App နာမည်လည်း အပြည့် ပေါ်ပြီ။","versionCode":12,"versionName":"0.12"}
