@@ -517,7 +517,8 @@
           "startSec": 1672,
           "title": "နိဂုံး"
         }
-      ]
+      ],
+      "youtube": "https://www.youtube.com/watch?v=gbLW24rnw70"
     },
     {
       "id": 11,
@@ -568,7 +569,8 @@
           "startSec": 1611,
           "title": "နိဂုံး"
         }
-      ]
+      ],
+      "youtube": "https://www.youtube.com/watch?v=1icW092MjwQ"
     },
     {
       "id": 12,
@@ -619,7 +621,8 @@
           "startSec": 1611,
           "title": "နိဂုံး"
         }
-      ]
+      ],
+      "youtube": "https://www.youtube.com/watch?v=rjzcQ2v25pU"
     },
     {
       "audio": "audio/kings-ep5.mp3",
@@ -670,7 +673,8 @@
       "id": 13,
       "series": "မြန်မာ့ ဘုရင်ကြီးများ",
       "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၅",
-      "title": "အလောင်းဘုရား"
+      "title": "အလောင်းဘုရား",
+      "youtube": "https://www.youtube.com/watch?v=_nvVQxpQWmU"
     },
     {
       "audio": "audio/kings-ep6.mp3",
@@ -721,7 +725,8 @@
       "id": 14,
       "series": "မြန်မာ့ ဘုရင်ကြီးများ",
       "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၆",
-      "title": "ဘိုးတော်ဘုရား"
+      "title": "ဘိုးတော်ဘုရား",
+      "youtube": "https://www.youtube.com/watch?v=qrd7gXinbjM"
     }
   ],
   "version": 1
