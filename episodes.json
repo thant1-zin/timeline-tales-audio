@@ -1246,49 +1246,49 @@
       "id": 25,
       "series": "အဖြေ မရှိသော ရာဇဝင်များ",
       "title": "မဟာမြတ်မုနိ ဘုရားကြီး ခရီး",
+      "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၁",
       "durationSec": 1438,
       "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/audio/mysteries-s2ep1.mp3",
       "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/images/mysteries-s2ep1-cover.png",
-      "youtube": "",
       "chapters": [
         {
-          "t": 0,
+          "startSec": 0,
           "title": "နိဒါန်း"
         },
         {
-          "t": 70,
+          "startSec": 70,
           "title": "အပိုင်း ၁ — ဘုရားရှင် လက်ထက် သွန်းလုပ်ခဲ့တဲ့ ဒဏ္ဍာရီ"
         },
         {
-          "t": 257,
+          "startSec": 257,
           "title": "အပိုင်း ၂ — ဓညဝတီ ရခိုင်ပြည်မှာ နှစ်ပေါင်း ကြာမြင့်စွာ"
         },
         {
-          "t": 409,
+          "startSec": 409,
           "title": "အပိုင်း ၃ — ဗဒုံမင်း ရခိုင် သိမ်းပြီး ပင့်ဆောင်ဖို့ ဆုံးဖြတ်ပုံ"
         },
         {
-          "t": 522,
+          "startSec": 522,
           "title": "အပိုင်း ၄ — ရခိုင် ရိုးမ ကျော်ဖြတ် ခရီးကြမ်း"
         },
         {
-          "t": 658,
+          "startSec": 658,
           "title": "အပိုင်း ၅ — မန္တလေး မဟာမုနိ ဘုရားကြီး တည်ထားပုံ"
         },
         {
-          "t": 824,
+          "startSec": 824,
           "title": "အပိုင်း ၆ — ရွှေ ကပ်လှူတဲ့ ထုံးစံနဲ့ မျက်နှာတော် သန့်စင် ပူဇော်ပုံ"
         },
         {
-          "t": 999,
+          "startSec": 999,
           "title": "အပိုင်း ၇ — သမိုင်း အရ ဘာသိထားလဲ"
         },
         {
-          "t": 1266,
+          "startSec": 1266,
           "title": "အပိုင်း ၈ — ဒီနေ့ခေတ် မဟာမြတ်မုနိ"
         },
         {
-          "t": 1401,
+          "startSec": 1401,
           "title": "နိဂုံး"
         }
       ]
