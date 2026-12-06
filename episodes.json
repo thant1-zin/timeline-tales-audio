@@ -1446,6 +1446,57 @@
      "title": "နိဂုံး"
     }
    ]
+  },
+  {
+   "id": 29,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "title": "ဘိုးဘိုးအောင် ဝိဇ္ဇာ ဒဏ္ဍာရီ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၅",
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep5.mp3",
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep5-cover.png",
+   "durationSec": 1241,
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "မိတ်ဆက်"
+    },
+    {
+     "startSec": 58,
+     "title": "ဆင်းရဲတဲ့ ကလေး ဖိုးအောင်"
+    },
+    {
+     "startSec": 217,
+     "title": "အိပ်မက် နဲ့ ကြေးပုရပိုက်"
+    },
+    {
+     "startSec": 326,
+     "title": "ညစ်ပေတဲ့ ခေါင်းအုံး"
+    },
+    {
+     "startSec": 469,
+     "title": "ဝိဇ္ဇာ ဆိုတာ ဘာလဲ"
+    },
+    {
+     "startSec": 564,
+     "title": "ဘုရင် နဲ့ သူငယ်ချင်း"
+    },
+    {
+     "startSec": 703,
+     "title": "သေတွင်း က ပြန်လာသူ"
+    },
+    {
+     "startSec": 860,
+     "title": "မသေသေးတဲ့ ဝိဇ္ဇာ"
+    },
+    {
+     "startSec": 1028,
+     "title": "သမိုင်း အရ ဘာသိထားလဲ"
+    },
+    {
+     "startSec": 1215,
+     "title": "နိဂုံး"
+    }
+   ]
   }
  ],
  "version": 1
