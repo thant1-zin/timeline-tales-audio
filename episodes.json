@@ -1344,6 +1344,57 @@
           "title": "နိဂုံး"
         }
       ]
+    },
+    {
+      "id": 27,
+      "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+      "title": "ဗိဿနိုး ပန်ထွာ ဘုရင်မ",
+      "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၃",
+      "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep3.mp3",
+      "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep3-cover.png",
+      "durationSec": 1661,
+      "chapters": [
+        {
+          "startSec": 0,
+          "title": "မိတ်ဆက်"
+        },
+        {
+          "startSec": 79,
+          "title": "ပန်ထွာ ရဲ့ မူလ အစ"
+        },
+        {
+          "startSec": 226,
+          "title": "အတုလစည်တော်"
+        },
+        {
+          "startSec": 360,
+          "title": "ဒွတ္တဘောင် ရဲ့ စစ်ပွဲများ"
+        },
+        {
+          "startSec": 507,
+          "title": "စည်တော် ပျက်ပြီး မြို့ ကျပုံ"
+        },
+        {
+          "startSec": 652,
+          "title": "မျက်နှာသုတ် ပုဝါ နဲ့ လက်စား"
+        },
+        {
+          "startSec": 860,
+          "title": "ကျိန်စာနဲ့ ပန်ထွာ ရဲ့ အဆုံး"
+        },
+        {
+          "startSec": 1050,
+          "title": "သမိုင်း အရ ဘာသိထားလဲ"
+        },
+        {
+          "startSec": 1381,
+          "title": "ဒီနေ့ခေတ် ပန်ထွာ"
+        },
+        {
+          "startSec": 1620,
+          "title": "နိဂုံး"
+        }
+      ]
     }
   ],
   "version": 1
