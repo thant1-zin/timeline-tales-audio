@@ -1497,6 +1497,57 @@
      "title": "နိဂုံး"
     }
    ]
+  },
+  {
+   "id": 30,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "title": "သီပေါမင်းရဲ့ ပျောက်ဆုံး ရတနာများ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၆",
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep6.mp3",
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep6-cover.png",
+   "durationSec": 1195,
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "မိတ်ဆက်"
+    },
+    {
+     "startSec": 68,
+     "title": "စစ်ပွဲ သုံးပတ်"
+    },
+    {
+     "startSec": 164,
+     "title": "ပါတော်မူ၊ နောက်ဆုံး နံနက်"
+    },
+    {
+     "startSec": 273,
+     "title": "နန်းတော် ထဲက ဖရိုဖရဲ ရက်များ"
+    },
+    {
+     "startSec": 392,
+     "title": "ဆုကြေး ကော်မတီ နဲ့ စနစ်တကျ ခွဲဝေမှု"
+    },
+    {
+     "startSec": 539,
+     "title": "ငမောက် ပတ္တမြား"
+    },
+    {
+     "startSec": 731,
+     "title": "မြှုပ်နှံ ရတနာ ပုံပြင်များ"
+    },
+    {
+     "startSec": 833,
+     "title": "ပြန် ရောက် လာ တဲ့ ရတနာ တွေ"
+    },
+    {
+     "startSec": 995,
+     "title": "အဖြစ်နိုင်ဆုံး ရှင်းလင်းချက် နဲ့ ကျန် မေးခွန်းတွေ"
+    },
+    {
+     "startSec": 1164,
+     "title": "နိဂုံး"
+    }
+   ]
   }
  ],
  "version": 1
