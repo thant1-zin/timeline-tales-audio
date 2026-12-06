@@ -1548,6 +1548,57 @@
      "title": "နိဂုံး"
     }
    ]
+  },
+  {
+   "id": 31,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "title": "မန္တလေး နန်းတော် သရဲ ပုံပြင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၇",
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep7.mp3",
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep7-cover.png",
+   "durationSec": 1256,
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "မိတ်ဆက်"
+    },
+    {
+     "startSec": 103,
+     "title": "ရွှေမြို့တော် နဲ့ နန်းတွင်း အုတ်ဂူများ"
+    },
+    {
+     "startSec": 242,
+     "title": "ဖခင် ဝိညာဉ် ကို ကြောက် ခဲ့တဲ့ ဘုရင်"
+    },
+    {
+     "startSec": 372,
+     "title": "တစ်ထောင့် ရှစ်ရာ့ ခုနစ်ဆယ့် ကိုး သတ်ပွဲ"
+    },
+    {
+     "startSec": 595,
+     "title": "ခံတပ် ထဲက ကလပ် နဲ့ ဘုရားကျောင်း"
+    },
+    {
+     "startSec": 698,
+     "title": "တစ်ထောင့် ကိုးရာ့ လေးဆယ့် ငါး မီးလောင်မှု"
+    },
+    {
+     "startSec": 809,
+     "title": "ပြန်ဆောက် ထားတဲ့ နန်းတော် နဲ့ ယနေ့ အခြေအနေ"
+    },
+    {
+     "startSec": 910,
+     "title": "ယနေ့ ပြော နေ ကြ တဲ့ သရဲ ပုံပြင် တွေ"
+    },
+    {
+     "startSec": 1069,
+     "title": "သမိုင်း အရ ဘာသိထားလဲ"
+    },
+    {
+     "startSec": 1194,
+     "title": "နိဂုံး"
+    }
+   ]
   }
  ],
  "version": 1
