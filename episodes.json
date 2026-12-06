@@ -1599,6 +1599,57 @@
      "title": "နိဂုံး"
     }
    ]
+  },
+  {
+   "id": 32,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "title": "သုဝဏ္ဏဘူမိ တည်နေရာ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၈",
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep8.mp3",
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep8-cover.png",
+   "durationSec": 1114,
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "မိတ်ဆက်"
+    },
+    {
+     "startSec": 82,
+     "title": "နာမည် တစ်ခု ရဲ့ အစ"
+    },
+    {
+     "startSec": 190,
+     "title": "သာသနာပြု မှတ်တမ်း"
+    },
+    {
+     "startSec": 294,
+     "title": "အနောက် နဲ့ တရုတ် ရဲ့ အမြင်"
+    },
+    {
+     "startSec": 377,
+     "title": "သထုံ အဆို"
+    },
+    {
+     "startSec": 582,
+     "title": "ထိုင်း အဆို"
+    },
+    {
+     "startSec": 715,
+     "title": "ကျွန်း နဲ့ ကုန်းမြေ"
+    },
+    {
+     "startSec": 822,
+     "title": "ပညာရှင် တွေ ဘာပြော လဲ"
+    },
+    {
+     "startSec": 925,
+     "title": "အဖြစ်နိုင်ဆုံး ရှင်းလင်းချက် နဲ့ ကျန် မေးခွန်းတွေ"
+    },
+    {
+     "startSec": 1067,
+     "title": "နိဂုံး"
+    }
+   ]
   }
  ],
  "version": 1
