@@ -1652,6 +1652,49 @@
      "title": "နိဂုံး"
     }
    ]
+  },
+  {
+   "id": 33,
+   "series": "ရယ်စရာ ရာဇဝင်များ",
+   "title": "အီမျူး စစ်ပွဲ",
+   "subtitle": "ရယ်စရာ ရာဇဝင်များ • အပိုင်း ၁",
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/funny-history-ep1.mp3",
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/funny-history-ep1-cover.png",
+   "durationSec": 792,
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "မိတ်ဆက်"
+    },
+    {
+     "startSec": 39,
+     "title": "အီမျူး ဆိုတာ ဘာလဲ"
+    },
+    {
+     "startSec": 79,
+     "title": "လယ်သမားတွေနဲ့ ဧည့်သည် နှစ်သောင်း"
+    },
+    {
+     "startSec": 225,
+     "title": "တပ်ဖွဲ့ ရောက်လာပြီ — လူ သုံးယောက်"
+    },
+    {
+     "startSec": 311,
+     "title": "ပထမ စစ်ဆင်ရေး"
+    },
+    {
+     "startSec": 511,
+     "title": "ဒုတိယ အကြိမ်"
+    },
+    {
+     "startSec": 691,
+     "title": "သမိုင်းက တကယ် ဘာသိထားလဲ"
+    },
+    {
+     "startSec": 769,
+     "title": "နိဂုံး"
+    }
+   ]
   }
  ],
  "version": 1
