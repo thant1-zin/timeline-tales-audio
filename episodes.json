@@ -1652,6 +1652,45 @@
      "title": "နိဂုံး"
     }
    ]
+  },
+  {
+   "id": 34,
+   "series": "Horror Series",
+   "title": "ရန်ကုန် ဆေးရုံကြီး ဟောင်း",
+   "subtitle": "Horror Series • အပိုင်း ၁",
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep1.mp3",
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep1-cover.png",
+   "durationSec": 825,
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 110,
+     "title": "အပိုင်း ၁ — ဆေးရုံကြီးရဲ့ သမိုင်း"
+    },
+    {
+     "startSec": 260,
+     "title": "အပိုင်း ၂ — စစ်ပွဲနဲ့ အရေးအခင်း"
+    },
+    {
+     "startSec": 416,
+     "title": "အပိုင်း ၃ — ခြေသံများ"
+    },
+    {
+     "startSec": 536,
+     "title": "အပိုင်း ၄ — အဖြူရောင် အရိပ်"
+    },
+    {
+     "startSec": 677,
+     "title": "အပိုင်း ၅ — သမိုင်းက သိထားတာ"
+    },
+    {
+     "startSec": 777,
+     "title": "နောက်အပိုင်း အမြည်း"
+    }
+   ]
   }
  ],
  "version": 1
