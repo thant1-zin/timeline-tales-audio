@@ -1722,6 +1722,37 @@
      "title": "နိဂုံး"
     }
    ]
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep3.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 49,
+     "title": "ပုဂံရဲ့ သမိုင်း"
+    },
+    {
+     "startSec": 193,
+     "title": "ဥစ္စာစောင့် ပုံပြင်များ"
+    },
+    {
+     "startSec": 339,
+     "title": "သမိုင်းက သိထားတာ"
+    },
+    {
+     "startSec": 528,
+     "title": "နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep3-cover.png",
+   "durationSec": 569,
+   "id": 36,
+   "series": "Horror Series",
+   "subtitle": "Horror Series • အပိုင်း ၃",
+   "title": "ပုဂံ ဘုရားတွေထဲက ညဘက် အရိပ်များ"
   }
  ],
  "version": 1
