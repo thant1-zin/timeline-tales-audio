@@ -1897,6 +1897,45 @@
    "series": "Horror Series",
    "subtitle": "Horror Series • အပိုင်း ၇",
    "title": "စစ်ကိုင်းတောင် ဂူများ"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep8.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 45,
+     "title": "လူငယ် ကိုးယောက်"
+    },
+    {
+     "startSec": 152,
+     "title": "အဲ့ဒီည"
+    },
+    {
+     "startSec": 190,
+     "title": "ရှာဖွေတွေ့ရှိမှု"
+    },
+    {
+     "startSec": 233,
+     "title": "စုံစမ်းစစ်ဆေးမှု"
+    },
+    {
+     "startSec": 264,
+     "title": "နှင်းပြိုကျမှု အဖြေ"
+    },
+    {
+     "startSec": 397,
+     "title": "နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep8-cover.png",
+   "durationSec": 481,
+   "id": 41,
+   "series": "Horror Series",
+   "subtitle": "Horror Series • အပိုင်း ၈",
+   "title": "ဒိုင်ယက်လော့ဗ် တောင်ကြား"
   }
  ],
  "version": 1
