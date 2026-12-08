@@ -1936,6 +1936,65 @@
    "series": "Horror Series",
    "subtitle": "Horror Series • အပိုင်း ၈",
    "title": "ဒိုင်ယက်လော့ဗ် တောင်ကြား"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep1.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 38,
+     "title": "ဖွားမြင်တော်မူခြင်း"
+    },
+    {
+     "startSec": 148,
+     "title": "နန်းတော်ဘဝ"
+    },
+    {
+     "startSec": 259,
+     "title": "မြင်ကွင်း လေးခု"
+    },
+    {
+     "startSec": 364,
+     "title": "တောထွက်ခြင်း"
+    },
+    {
+     "startSec": 462,
+     "title": "ကျင့်ကြံခြင်း ခြောက်နှစ်"
+    },
+    {
+     "startSec": 601,
+     "title": "အလယ်အလတ် လမ်းစဉ်"
+    },
+    {
+     "startSec": 664,
+     "title": "ဗောဓိပင်အောက်က ည"
+    },
+    {
+     "startSec": 865,
+     "title": "ဓမ္မစကြာ တရားတော်"
+    },
+    {
+     "startSec": 962,
+     "title": "လေးဆယ့်ငါးနှစ် တရားဟောခြင်း"
+    },
+    {
+     "startSec": 1112,
+     "title": "ပရိနိဗ္ဗာန်"
+    },
+    {
+     "startSec": 1325,
+     "title": "နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep1-cover.png",
+   "durationSec": 1424,
+   "id": 42,
+   "series": "ဘာသာရေး ဇာတ်လမ်းများ",
+   "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၁",
+   "title": "ဗုဒ္ဓဘုရား ဘုရားဖြစ်တော်မူခြင်း"
   }
  ],
  "version": 1
