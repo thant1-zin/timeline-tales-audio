@@ -1823,6 +1823,45 @@
      "title": "နိဂုံး"
     }
    ]
+  },
+  {
+   "id": 39,
+   "series": "Horror Series",
+   "title": "ဝင်ချက်စတာ အိမ်ကြီး",
+   "subtitle": "Horror Series • အပိုင်း ၆",
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep6.mp3",
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep6-cover.png",
+   "durationSec": 463,
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 67,
+     "title": "ဆာရာ ဝင်ချက်စတာ"
+    },
+    {
+     "startSec": 108,
+     "title": "နတ်ဝင်သည် ဒဏ္ဍာရီ"
+    },
+    {
+     "startSec": 161,
+     "title": "အိမ်ကြီး ဆောက်လုပ်ခြင်း"
+    },
+    {
+     "startSec": 231,
+     "title": "ထူးဆန်းတဲ့ ပုံစံများ"
+    },
+    {
+     "startSec": 301,
+     "title": "ငလျင်နဲ့ နောက်ဆုံးနှစ်များ"
+    },
+    {
+     "startSec": 421,
+     "title": "နိဂုံး"
+    }
+   ]
   }
  ],
  "version": 1
