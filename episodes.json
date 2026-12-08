@@ -1753,6 +1753,41 @@
    "series": "Horror Series",
    "subtitle": "Horror Series • အပိုင်း ၃",
    "title": "ပုဂံ ဘုရားတွေထဲက ညဘက် အရိပ်များ"
+  },
+  {
+   "id": 37,
+   "series": "Horror Series",
+   "title": "အာအိုကီဂါဟာရာ သစ်တော",
+   "subtitle": "Horror Series • အပိုင်း ၄",
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep4.mp3",
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep4-cover.png",
+   "durationSec": 485,
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 53,
+     "title": "သစ်တော ဖြစ်ပေါ်လာပုံ"
+    },
+    {
+     "startSec": 176,
+     "title": "ယူရေး ဒဏ္ဍာရီများ"
+    },
+    {
+     "startSec": 240,
+     "title": "ကယ်ဆယ်ရေး ကြိုးပမ်းမှုများ"
+    },
+    {
+     "startSec": 293,
+     "title": "သမိုင်းက သိထားတာ"
+    },
+    {
+     "startSec": 425,
+     "title": "နိဂုံး — အကူအညီ တောင်းပါ"
+    }
+   ]
   }
  ],
  "version": 1
