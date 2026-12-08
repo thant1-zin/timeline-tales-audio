@@ -1788,6 +1788,41 @@
      "title": "နိဂုံး — အကူအညီ တောင်းပါ"
     }
    ]
+  },
+  {
+   "id": 38,
+   "series": "Horror Series",
+   "title": "မင်းကွန်း ခေါင်းလောင်းကြီး",
+   "subtitle": "Horror Series • အပိုင်း ၅",
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep5.mp3",
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep5-cover.png",
+   "durationSec": 538,
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 66,
+     "title": "စေတီကြီးနဲ့ ဟောကိန်း"
+    },
+    {
+     "startSec": 160,
+     "title": "ခေါင်းလောင်းကြီး သွန်းလုပ်ခြင်း"
+    },
+    {
+     "startSec": 282,
+     "title": "ငလျင်များ"
+    },
+    {
+     "startSec": 373,
+     "title": "ညဘက် အသံများ"
+    },
+    {
+     "startSec": 483,
+     "title": "နိဂုံး"
+    }
+   ]
   }
  ],
  "version": 1
