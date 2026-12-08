@@ -1699,26 +1699,26 @@
    "subtitle": "Horror Series • အပိုင်း ၂",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep2.mp3",
    "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep2-cover.png",
-   "durationSec": 872,
+   "durationSec": 688,
    "chapters": [
     {
      "startSec": 0,
      "title": "နိဒါန်း"
     },
     {
-     "startSec": 73,
+     "startSec": 58,
      "title": "အပိုင်း ၁ — ဒီဖီယို မိသားစု"
     },
     {
-     "startSec": 309,
+     "startSec": 244,
      "title": "အပိုင်း ၂ — လပ်ဇ် မိသားစုရဲ့ ၂၈ ရက်"
     },
     {
-     "startSec": 610,
+     "startSec": 481,
      "title": "အပိုင်း ၃ — စာအုပ်၊ ရုပ်ရှင်နဲ့ အမှန်တရား"
     },
     {
-     "startSec": 829,
+     "startSec": 654,
      "title": "နိဂုံး"
     }
    ]
