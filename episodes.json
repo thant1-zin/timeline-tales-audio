@@ -1862,6 +1862,41 @@
      "title": "နိဂုံး"
     }
    ]
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep7.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 96,
+     "title": "ဥမင်သုံးဆယ် ဘုရား"
+    },
+    {
+     "startSec": 152,
+     "title": "တိလောကဂုရု ဂူ"
+    },
+    {
+     "startSec": 264,
+     "title": "ညဘက် အသံများ"
+    },
+    {
+     "startSec": 280,
+     "title": "သဘာဝ အကြောင်းရင်းများ"
+    },
+    {
+     "startSec": 391,
+     "title": "နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep7-cover.png",
+   "durationSec": 432,
+   "id": 40,
+   "series": "Horror Series",
+   "subtitle": "Horror Series • အပိုင်း ၇",
+   "title": "စစ်ကိုင်းတောင် ဂူများ"
   }
  ],
  "version": 1
