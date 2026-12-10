@@ -2232,6 +2232,53 @@
    "series": "ဘာသာရေး ဇာတ်လမ်းများ",
    "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၆",
    "title": "နောဧ သင်္ဘော"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep7.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 39,
+     "title": "မက္ကာမြို့က ခဒီဂျာ"
+    },
+    {
+     "startSec": 169,
+     "title": "အမျိုးသမီး ကုန်သည်ကြီး"
+    },
+    {
+     "startSec": 288,
+     "title": "အယ်လ်-အမီးန်"
+    },
+    {
+     "startSec": 402,
+     "title": "အိမ်ထောင်ပြုခြင်း"
+    },
+    {
+     "startSec": 551,
+     "title": "ဟီရာဂူနဲ့ ပထမဆုံး ယုံကြည်သူ"
+    },
+    {
+     "startSec": 691,
+     "title": "ဝါရာကာထံ တိုင်ပင်ခြင်း"
+    },
+    {
+     "startSec": 806,
+     "title": "သပိတ်မှောက်မှုနဲ့ သည်းခံခြင်း"
+    },
+    {
+     "startSec": 909,
+     "title": "အမွေအနှစ်နဲ့ နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep7-cover.png",
+   "durationSec": 1094,
+   "id": 48,
+   "series": "ဘာသာရေး ဇာတ်လမ်းများ",
+   "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၇",
+   "title": "ခဒီဂျာ"
   }
  ],
  "version": 1
