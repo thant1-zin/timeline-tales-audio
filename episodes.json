@@ -2279,6 +2279,53 @@
    "series": "ဘာသာရေး ဇာတ်လမ်းများ",
    "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၇",
    "title": "ခဒီဂျာ"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep8.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 32,
+     "title": "တာလ်ဝမ်ဒီရွာက မွေးဖွားခြင်း"
+    },
+    {
+     "startSec": 157,
+     "title": "ကလေးဘဝနဲ့ ချည်ကြိုး"
+    },
+    {
+     "startSec": 291,
+     "title": "စူလ်တန်ပူမြို့က အလုပ်"
+    },
+    {
+     "startSec": 399,
+     "title": "ဘိန်းမြစ်နဲ့ ဗျာဒိတ်တော်"
+    },
+    {
+     "startSec": 523,
+     "title": "အုဒါစီ ခရီးစဉ်များ"
+    },
+    {
+     "startSec": 659,
+     "title": "သင်ကြားချက်များ"
+    },
+    {
+     "startSec": 795,
+     "title": "ကာတာပူရွာနဲ့ နောက်ဆုံးကာလ"
+    },
+    {
+     "startSec": 933,
+     "title": "အမွေအနှစ်နဲ့ နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep8-cover.png",
+   "durationSec": 1080,
+   "id": 49,
+   "series": "ဘာသာရေး ဇာတ်လမ်းများ",
+   "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၈",
+   "title": "ဂုရုနာနတ်"
   }
  ],
  "version": 1
