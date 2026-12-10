@@ -2138,6 +2138,53 @@
    "series": "ဘာသာရေး ဇာတ်လမ်းများ",
    "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၄",
    "title": "ရာမယန — ရာမ မင်းသား"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep5.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 36,
+     "title": "အဟိံသက မွေးဖွားခြင်း"
+    },
+    {
+     "startSec": 144,
+     "title": "တက္ကသိုလ်နဲ့ ကောလဟာလ"
+    },
+    {
+     "startSec": 266,
+     "title": "တောထဲက အင်္ဂုလိမာလ"
+    },
+    {
+     "startSec": 370,
+     "title": "မိခင်ရဲ့ သတိပေးချက်"
+    },
+    {
+     "startSec": 471,
+     "title": "ဗုဒ္ဓနဲ့ တွေ့ဆုံခြင်း"
+    },
+    {
+     "startSec": 596,
+     "title": "လက်နက် စွန့်ပစ်ခြင်း"
+    },
+    {
+     "startSec": 717,
+     "title": "မီးဖွားသူကို ကူညီခြင်း"
+    },
+    {
+     "startSec": 834,
+     "title": "သင်ခန်းစာနဲ့ နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep5-cover.png",
+   "durationSec": 962,
+   "id": 46,
+   "series": "ဘာသာရေး ဇာတ်လမ်းများ",
+   "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၅",
+   "title": "အင်္ဂုလိမာလ"
   }
  ],
  "version": 1
