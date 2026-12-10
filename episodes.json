@@ -2185,6 +2185,53 @@
    "series": "ဘာသာရေး ဇာတ်လမ်းများ",
    "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၅",
    "title": "အင်္ဂုလိမာလ"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep6.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 36,
+     "title": "ဘာသာသုံးခု မျှဝေတဲ့ ဇာတ်လမ်း"
+    },
+    {
+     "startSec": 130,
+     "title": "ဆိုးသွမ်းတဲ့ ကမ္ဘာနဲ့ နောဧ"
+    },
+    {
+     "startSec": 231,
+     "title": "သင်္ဘော တည်ဆောက်ခြင်း"
+    },
+    {
+     "startSec": 345,
+     "title": "တိရစ္ဆာန်များ စုဆောင်းခြင်း"
+    },
+    {
+     "startSec": 463,
+     "title": "ရေလွှမ်းမိုးကြီး"
+    },
+    {
+     "startSec": 587,
+     "title": "ရေကျဆင်းခြင်းနဲ့ ချိုးငှက်"
+    },
+    {
+     "startSec": 710,
+     "title": "မြေသစ်နဲ့ သက်တန့်"
+    },
+    {
+     "startSec": 845,
+     "title": "သင်ခန်းစာနဲ့ နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep6-cover.png",
+   "durationSec": 1025,
+   "id": 47,
+   "series": "ဘာသာရေး ဇာတ်လမ်းများ",
+   "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၆",
+   "title": "နောဧ သင်္ဘော"
   }
  ],
  "version": 1
