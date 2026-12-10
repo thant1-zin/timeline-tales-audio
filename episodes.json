@@ -2091,6 +2091,53 @@
    "series": "ဘာသာရေး ဇာတ်လမ်းများ",
    "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၃",
    "title": "ဟစ်ဂျရာ ခရီးစဉ်"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep4.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 42,
+     "title": "ရာမယန ဇာတ်တော်"
+    },
+    {
+     "startSec": 198,
+     "title": "ဝိသွာမိတြ ရိရှိနဲ့ တောခရီး"
+    },
+    {
+     "startSec": 342,
+     "title": "ထီးနန်း စွန့်ရခြင်း"
+    },
+    {
+     "startSec": 534,
+     "title": "တောထဲက နှစ်များနဲ့ သီတာ ပျောက်ဆုံးခြင်း"
+    },
+    {
+     "startSec": 674,
+     "title": "ဟနုမာန်နဲ့ ကိသကိန္ဓာ"
+    },
+    {
+     "startSec": 795,
+     "title": "ပင်လယ် တံတားနဲ့ လင်္ကာ စစ်ပွဲ"
+    },
+    {
+     "startSec": 931,
+     "title": "မီးပုံ သက်သေနဲ့ ပြန်လည် ဆုံတွေ့ခြင်း"
+    },
+    {
+     "startSec": 1065,
+     "title": "သင်ခန်းစာနဲ့ နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/religious-ep4-cover.png",
+   "durationSec": 1185,
+   "id": 45,
+   "series": "ဘာသာရေး ဇာတ်လမ်းများ",
+   "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၄",
+   "title": "ရာမယန — ရာမ မင်းသား"
   }
  ],
  "version": 1
