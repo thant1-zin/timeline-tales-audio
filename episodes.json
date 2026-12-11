@@ -419,13 +419,7 @@
    "youtube": "https://www.youtube.com/watch?v=AiqZLHxA82c"
   },
   {
-   "id": 9,
-   "title": "အနော်ရထာ",
-   "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၁",
-   "series": "မြန်မာ့ ဘုရင်ကြီးများ",
    "audio": "audio/kings-ep1.mp3",
-   "cover": "images/kings-ep1-cover.png",
-   "durationSec": 1804,
    "chapters": [
     {
      "startSec": 0,
@@ -468,16 +462,16 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/kings-ep1-cover.png",
+   "durationSec": 1804,
+   "id": 9,
+   "series": "မြန်မာ့ ဘုရင်ကြီးများ",
+   "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၁",
+   "title": "အနော်ရထာ",
    "youtube": "https://www.youtube.com/watch?v=SwZt3VsTFVk"
   },
   {
-   "id": 10,
-   "title": "ကျန်စစ်သား",
-   "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၂",
-   "series": "မြန်မာ့ ဘုရင်ကြီးများ",
    "audio": "audio/kings-ep2.mp3",
-   "cover": "images/kings-ep2-cover.png",
-   "durationSec": 1761,
    "chapters": [
     {
      "startSec": 0,
@@ -520,16 +514,16 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/kings-ep2-cover.png",
+   "durationSec": 1761,
+   "id": 10,
+   "series": "မြန်မာ့ ဘုရင်ကြီးများ",
+   "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၂",
+   "title": "ကျန်စစ်သား",
    "youtube": "https://www.youtube.com/watch?v=gbLW24rnw70"
   },
   {
-   "id": 11,
-   "title": "တပင်ရွှေထီး",
-   "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၃",
-   "series": "မြန်မာ့ ဘုရင်ကြီးများ",
    "audio": "audio/kings-ep3.mp3",
-   "cover": "images/kings-ep3-cover.png",
-   "durationSec": 1701,
    "chapters": [
     {
      "startSec": 0,
@@ -572,16 +566,16 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/kings-ep3-cover.png",
+   "durationSec": 1701,
+   "id": 11,
+   "series": "မြန်မာ့ ဘုရင်ကြီးများ",
+   "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၃",
+   "title": "တပင်ရွှေထီး",
    "youtube": "https://www.youtube.com/watch?v=1icW092MjwQ"
   },
   {
-   "id": 12,
-   "title": "ဘုရင့်နောင်",
-   "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၄",
-   "series": "မြန်မာ့ ဘုရင်ကြီးများ",
    "audio": "audio/kings-ep4.mp3",
-   "cover": "images/kings-ep4-cover.png",
-   "durationSec": 1698,
    "chapters": [
     {
      "startSec": 0,
@@ -624,6 +618,12 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/kings-ep4-cover.png",
+   "durationSec": 1698,
+   "id": 12,
+   "series": "မြန်မာ့ ဘုရင်ကြီးများ",
+   "subtitle": "မြန်မာ့ ဘုရင်ကြီးများ • အပိုင်း ၄",
+   "title": "ဘုရင့်နောင်",
    "youtube": "https://www.youtube.com/watch?v=rjzcQ2v25pU"
   },
   {
@@ -835,13 +835,7 @@
    "youtube": "https://www.youtube.com/watch?v=p0206ItpxNo"
   },
   {
-   "id": 17,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "ရွှေတိဂုံ တည်ထားပုံ ဒဏ္ဍာရီ",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၁",
    "audio": "audio/mysteries-ep1.mp3",
-   "cover": "images/mysteries-ep1-cover.png",
-   "durationSec": 1655,
    "chapters": [
     {
      "startSec": 0,
@@ -884,16 +878,16 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/mysteries-ep1-cover.png",
+   "durationSec": 1655,
+   "id": 17,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၁",
+   "title": "ရွှေတိဂုံ တည်ထားပုံ ဒဏ္ဍာရီ",
    "youtube": "https://youtu.be/v7NUTY6j-CA"
   },
   {
-   "id": 18,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "ဓမ္မစေတီ ခေါင်းလောင်း ပျောက်ဆုံးမှု",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၂",
    "audio": "audio/mysteries-ep2.mp3",
-   "cover": "images/mysteries-ep2-cover.png",
-   "durationSec": 1637,
    "chapters": [
     {
      "startSec": 0,
@@ -936,16 +930,16 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/mysteries-ep2-cover.png",
+   "durationSec": 1637,
+   "id": 18,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၂",
+   "title": "ဓမ္မစေတီ ခေါင်းလောင်း ပျောက်ဆုံးမှု",
    "youtube": "https://youtu.be/8UqfXn6d4io"
   },
   {
-   "id": 19,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "တောင်ပြုန်း နတ်ညီနောင် ဒဏ္ဍာရီ",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၃",
    "audio": "audio/mysteries-ep3.mp3",
-   "cover": "images/mysteries-ep3-cover.png",
-   "durationSec": 1543,
    "chapters": [
     {
      "startSec": 0,
@@ -988,16 +982,16 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/mysteries-ep3-cover.png",
+   "durationSec": 1543,
+   "id": 19,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၃",
+   "title": "တောင်ပြုန်း နတ်ညီနောင် ဒဏ္ဍာရီ",
    "youtube": "https://youtu.be/x_lXnQYhcUw"
   },
   {
-   "id": 20,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "Roanoke ကိုလိုနီ ပျောက်ဆုံးမှု",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၄",
    "audio": "audio/mysteries-ep4.mp3",
-   "cover": "images/mysteries-ep4-cover.png",
-   "durationSec": 1280,
    "chapters": [
     {
      "startSec": 0,
@@ -1040,16 +1034,16 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/mysteries-ep4-cover.png",
+   "durationSec": 1280,
+   "id": 20,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၄",
+   "title": "Roanoke ကိုလိုနီ ပျောက်ဆုံးမှု",
    "youtube": "https://youtu.be/uQHcQ_GS_t8"
   },
   {
-   "id": 21,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "ကျိုက်ထီးရိုး ဒဏ္ဍာရီ",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၅",
    "audio": "audio/mysteries-ep5.mp3",
-   "cover": "images/mysteries-ep5-cover.png",
-   "durationSec": 1441,
    "chapters": [
     {
      "startSec": 0,
@@ -1092,16 +1086,16 @@
      "title": "နိဂုံး"
     }
    ],
+   "cover": "images/mysteries-ep5-cover.png",
+   "durationSec": 1441,
+   "id": 21,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၅",
+   "title": "ကျိုက်ထီးရိုး ဒဏ္ဍာရီ",
    "youtube": "https://youtu.be/FoCoLTQXNLc"
   },
   {
-   "id": 22,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "Mary Celeste ပျောက်ဆုံးမှု",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၆",
    "audio": "audio/mysteries-ep6.mp3",
-   "cover": "images/mysteries-ep6-cover.png",
-   "durationSec": 1405,
    "chapters": [
     {
      "startSec": 0,
@@ -1143,16 +1137,16 @@
      "startSec": 1370,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "images/mysteries-ep6-cover.png",
+   "durationSec": 1405,
+   "id": 22,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၆",
+   "title": "Mary Celeste ပျောက်ဆုံးမှု"
   },
   {
-   "id": 23,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "မန္တလေးတောင် ဘီလူးမ ဒဏ္ဍာရီ",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၇",
    "audio": "audio/mysteries-ep7.mp3",
-   "cover": "images/mysteries-ep7-cover.png",
-   "durationSec": 1447,
    "chapters": [
     {
      "startSec": 0,
@@ -1194,16 +1188,16 @@
      "startSec": 1399,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "images/mysteries-ep7-cover.png",
+   "durationSec": 1447,
+   "id": 23,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၇",
+   "title": "မန္တလေးတောင် ဘီလူးမ ဒဏ္ဍာရီ"
   },
   {
-   "id": 24,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "Voynich စာအုပ် လျှို့ဝှက်ချက်",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၈",
    "audio": "audio/mysteries-ep8.mp3",
-   "cover": "images/mysteries-ep8-cover.png",
-   "durationSec": 1470,
    "chapters": [
     {
      "startSec": 0,
@@ -1245,16 +1239,16 @@
      "startSec": 1433,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "images/mysteries-ep8-cover.png",
+   "durationSec": 1470,
+   "id": 24,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • အပိုင်း ၈",
+   "title": "Voynich စာအုပ် လျှို့ဝှက်ချက်"
   },
   {
-   "id": 25,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "မဟာမြတ်မုနိ ဘုရားကြီး ခရီး",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၁",
-   "durationSec": 1438,
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/audio/mysteries-s2ep1.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/images/mysteries-s2ep1-cover.png",
    "chapters": [
     {
      "startSec": 0,
@@ -1296,16 +1290,16 @@
      "startSec": 1401,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/images/mysteries-s2ep1-cover.png",
+   "durationSec": 1438,
+   "id": 25,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၁",
+   "title": "မဟာမြတ်မုနိ ဘုရားကြီး ခရီး"
   },
   {
-   "id": 26,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "မန္တလေး မြို့တည် လူစွန့်",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၂",
-   "durationSec": 1451,
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/audio/mysteries-s2ep2.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/images/mysteries-s2ep2-cover.png",
    "chapters": [
     {
      "startSec": 0,
@@ -1347,16 +1341,16 @@
      "startSec": 1416,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/images/mysteries-s2ep2-cover.png",
+   "durationSec": 1451,
+   "id": 26,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၂",
+   "title": "မန္တလေး မြို့တည် လူစွန့်"
   },
   {
-   "id": 27,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "ဗိဿနိုး ပန်ထွာ ဘုရင်မ",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၃",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep3.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep3-cover.png",
-   "durationSec": 1661,
    "chapters": [
     {
      "startSec": 0,
@@ -1398,16 +1392,16 @@
      "startSec": 1620,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep3-cover.png",
+   "durationSec": 1661,
+   "id": 27,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၃",
+   "title": "ဗိဿနိုး ပန်ထွာ ဘုရင်မ"
   },
   {
-   "id": 28,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "ကနောင်မင်းသားကြီး လုပ်ကြံခံရမှု",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၄",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep4.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep4-cover.png",
-   "durationSec": 1321,
    "chapters": [
     {
      "startSec": 0,
@@ -1449,16 +1443,16 @@
      "startSec": 1293,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep4-cover.png",
+   "durationSec": 1321,
+   "id": 28,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၄",
+   "title": "ကနောင်မင်းသားကြီး လုပ်ကြံခံရမှု"
   },
   {
-   "id": 29,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "ဘိုးဘိုးအောင် ဝိဇ္ဇာ ဒဏ္ဍာရီ",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၅",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep5.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep5-cover.png",
-   "durationSec": 1241,
    "chapters": [
     {
      "startSec": 0,
@@ -1500,16 +1494,16 @@
      "startSec": 1215,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep5-cover.png",
+   "durationSec": 1241,
+   "id": 29,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၅",
+   "title": "ဘိုးဘိုးအောင် ဝိဇ္ဇာ ဒဏ္ဍာရီ"
   },
   {
-   "id": 30,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "သီပေါမင်းရဲ့ ပျောက်ဆုံး ရတနာများ",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၆",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep6.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep6-cover.png",
-   "durationSec": 1195,
    "chapters": [
     {
      "startSec": 0,
@@ -1551,16 +1545,16 @@
      "startSec": 1164,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep6-cover.png",
+   "durationSec": 1195,
+   "id": 30,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၆",
+   "title": "သီပေါမင်းရဲ့ ပျောက်ဆုံး ရတနာများ"
   },
   {
-   "id": 31,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "မန္တလေး နန်းတော် သရဲ ပုံပြင်များ",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၇",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep7.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep7-cover.png",
-   "durationSec": 1256,
    "chapters": [
     {
      "startSec": 0,
@@ -1602,16 +1596,16 @@
      "startSec": 1194,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep7-cover.png",
+   "durationSec": 1256,
+   "id": 31,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၇",
+   "title": "မန္တလေး နန်းတော် သရဲ ပုံပြင်များ"
   },
   {
-   "id": 32,
-   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
-   "title": "သုဝဏ္ဏဘူမိ တည်နေရာ",
-   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၈",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep8.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep8-cover.png",
-   "durationSec": 1114,
    "chapters": [
     {
      "startSec": 0,
@@ -1653,16 +1647,16 @@
      "startSec": 1067,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/mysteries-s2ep8-cover.png",
+   "durationSec": 1114,
+   "id": 32,
+   "series": "အဖြေ မရှိသော ရာဇဝင်များ",
+   "subtitle": "အဖြေ မရှိသော ရာဇဝင်များ • Season 2 အပိုင်း ၈",
+   "title": "သုဝဏ္ဏဘူမိ တည်နေရာ"
   },
   {
-   "id": 34,
-   "series": "Horror Series",
-   "title": "ရန်ကုန်ဆေးရုံဟောင်းကြီး",
-   "subtitle": "Horror Series • အပိုင်း ၁",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep1.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep1-cover.png",
-   "durationSec": 825,
    "chapters": [
     {
      "startSec": 0,
@@ -1692,16 +1686,16 @@
      "startSec": 777,
      "title": "နောက်အပိုင်း အမြည်း"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep1-cover.png",
+   "durationSec": 825,
+   "id": 34,
+   "series": "Horror Series",
+   "subtitle": "Horror Series • အပိုင်း ၁",
+   "title": "ရန်ကုန်ဆေးရုံဟောင်းကြီး"
   },
   {
-   "id": 35,
-   "series": "Horror Series",
-   "title": "အမစ်တီဗီးလ် အိမ်ကြီး",
-   "subtitle": "Horror Series • အပိုင်း ၂",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep2.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep2-cover.png",
-   "durationSec": 688,
    "chapters": [
     {
      "startSec": 0,
@@ -1723,7 +1717,13 @@
      "startSec": 654,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep2-cover.png",
+   "durationSec": 688,
+   "id": 35,
+   "series": "Horror Series",
+   "subtitle": "Horror Series • အပိုင်း ၂",
+   "title": "အမစ်တီဗီးလ် အိမ်ကြီး"
   },
   {
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep3.mp3",
@@ -1757,13 +1757,7 @@
    "title": "ပုဂံ ဘုရားတွေထဲက ညဘက် အရိပ်များ"
   },
   {
-   "id": 37,
-   "series": "Horror Series",
-   "title": "အာအိုကီဂါဟာရာ သစ်တော",
-   "subtitle": "Horror Series • အပိုင်း ၄",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep4.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep4-cover.png",
-   "durationSec": 485,
    "chapters": [
     {
      "startSec": 0,
@@ -1789,16 +1783,16 @@
      "startSec": 425,
      "title": "နိဂုံး — အကူအညီ တောင်းပါ"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep4-cover.png",
+   "durationSec": 485,
+   "id": 37,
+   "series": "Horror Series",
+   "subtitle": "Horror Series • အပိုင်း ၄",
+   "title": "အာအိုကီဂါဟာရာ သစ်တော"
   },
   {
-   "id": 38,
-   "series": "Horror Series",
-   "title": "မင်းကွန်း ခေါင်းလောင်းကြီး",
-   "subtitle": "Horror Series • အပိုင်း ၅",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep5.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep5-cover.png",
-   "durationSec": 538,
    "chapters": [
     {
      "startSec": 0,
@@ -1824,16 +1818,16 @@
      "startSec": 483,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep5-cover.png",
+   "durationSec": 538,
+   "id": 38,
+   "series": "Horror Series",
+   "subtitle": "Horror Series • အပိုင်း ၅",
+   "title": "မင်းကွန်း ခေါင်းလောင်းကြီး"
   },
   {
-   "id": 39,
-   "series": "Horror Series",
-   "title": "ဝင်ချက်စတာ အိမ်ကြီး",
-   "subtitle": "Horror Series • အပိုင်း ၆",
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep6.mp3",
-   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep6-cover.png",
-   "durationSec": 491,
    "chapters": [
     {
      "startSec": 0,
@@ -1863,7 +1857,13 @@
      "startSec": 446,
      "title": "နိဂုံး"
     }
-   ]
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep6-cover.png",
+   "durationSec": 491,
+   "id": 39,
+   "series": "Horror Series",
+   "subtitle": "Horror Series • အပိုင်း ၆",
+   "title": "ဝင်ချက်စတာ အိမ်ကြီး"
   },
   {
    "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/horror-ep7.mp3",
@@ -2326,6 +2326,53 @@
    "series": "ဘာသာရေး ဇာတ်လမ်းများ",
    "subtitle": "ဘာသာရေး ဇာတ်လမ်းများ • အပိုင်း ၈",
    "title": "ဂုရုနာနတ်"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep1.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 40,
+     "title": "ဆက်ခံသူ မရှိတဲ့ နန်းတော်"
+    },
+    {
+     "startSec": 231,
+     "title": "ဆင်ဖြူမရှင်နဲ့ ညီအစ်မသုံးယောက်"
+    },
+    {
+     "startSec": 364,
+     "title": "ကင်းဝန်မင်းကြီးနဲ့ ရွေးချယ်မှု"
+    },
+    {
+     "startSec": 502,
+     "title": "ဆင့်ခေါ်ဖမ်းဆီးမှုများ"
+    },
+    {
+     "startSec": 654,
+     "title": "မင်းတုန်းမင်း ကွယ်လွန်ခြင်းနဲ့ နန်းတက်ပွဲ"
+    },
+    {
+     "startSec": 781,
+     "title": "၁၈၇၉ နန်းတွင်း သတ်ဖြတ်မှု"
+    },
+    {
+     "startSec": 924,
+     "title": "တာဝန်ရှိမှု မေးခွန်း"
+    },
+    {
+     "startSec": 1135,
+     "title": "သင်ခန်းစာနဲ့ နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep1-cover.png",
+   "durationSec": 1250,
+   "id": 50,
+   "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
+   "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၁",
+   "title": "စုဖုရားလတ်နဲ့ သီပေါမင်း နန်းတက်ပွဲ"
   }
  ],
  "version": 1
