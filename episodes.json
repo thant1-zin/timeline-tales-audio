@@ -2421,6 +2421,53 @@
    "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
    "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၂",
    "title": "ဒိုင်းခင်ခင် — သီပေါမင်းရဲ့ လျှို့ဝှက်အချစ်"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep3.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 40,
+     "title": "ထိပ်စုဖုရားကြီး ငယ်ဘဝ"
+    },
+    {
+     "startSec": 162,
+     "title": "မင်းတုန်းမင်း ကွယ်လွန်ခြင်း"
+    },
+    {
+     "startSec": 269,
+     "title": "မိဖုရားခေါင် တင်မြှောက်ပွဲ"
+    },
+    {
+     "startSec": 373,
+     "title": "ညီမရဲ့ အရိပ်ထဲမှာ"
+    },
+    {
+     "startSec": 486,
+     "title": "နန်းတော် ကျဆုံးခြင်း"
+    },
+    {
+     "startSec": 586,
+     "title": "ထားဝယ် ပြည်နှင်ဘဝ"
+    },
+    {
+     "startSec": 699,
+     "title": "သီလရှင်ဘဝ"
+    },
+    {
+     "startSec": 1039,
+     "title": "ပြန်လည် သုံးသပ်ချက်"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep3-cover.png",
+   "durationSec": 1149,
+   "id": 52,
+   "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
+   "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၃",
+   "title": "စုဖုရားကြီး — မိဖုရားခေါင်ဖြစ်ခဲ့ပေမဲ့ အာဏာမရခဲ့သူ"
   }
  ],
  "version": 1
