@@ -2374,6 +2374,53 @@
    "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
    "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၁",
    "title": "စုဖုရားလတ်နဲ့ သီပေါမင်း နန်းတက်ပွဲ"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep2.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 45,
+     "title": "ယုံကြည်မှုပျက်ပြားနေတဲ့ နန်းတော်"
+    },
+    {
+     "startSec": 177,
+     "title": "ခင်ခင်ကြီး ငယ်ဘဝ"
+    },
+    {
+     "startSec": 336,
+     "title": "မောင်ဖေငယ်"
+    },
+    {
+     "startSec": 506,
+     "title": "လျှို့ဝှက်ဆက်ဆံရေး"
+    },
+    {
+     "startSec": 662,
+     "title": "စုဖုရားလတ် သိသွားခြင်း"
+    },
+    {
+     "startSec": 800,
+     "title": "ဖမ်းဆီးမှုများ"
+    },
+    {
+     "startSec": 954,
+     "title": "၁၈၈၂ ဧပြီ အဆုံးသတ်"
+    },
+    {
+     "startSec": 1122,
+     "title": "အမွေအနှစ်နဲ့ နိဂုံး"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep2-cover.png",
+   "durationSec": 1290,
+   "id": 51,
+   "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
+   "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၂",
+   "title": "ဒိုင်းခင်ခင် — သီပေါမင်းရဲ့ လျှို့ဝှက်အချစ်"
   }
  ],
  "version": 1
