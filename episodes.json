@@ -2479,6 +2479,53 @@
    "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
    "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၃",
    "title": "စုဖုရားကြီး — မိဖုရားခေါင်ဖြစ်ခဲ့ပေမဲ့ အာဏာမရခဲ့သူ"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep4.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 49,
+     "title": "ရှင်မင်းနု ငယ်ဘဝ"
+    },
+    {
+     "startSec": 193,
+     "title": "နန်းတော်ထဲ ရောက်လာပုံ"
+    },
+    {
+     "startSec": 357,
+     "title": "မိဖုရားခေါင် ဖြစ်လာခြင်း"
+    },
+    {
+     "startSec": 515,
+     "title": "ပထမ အင်္ဂလိပ်-မြန်မာ စစ်"
+    },
+    {
+     "startSec": 667,
+     "title": "စစ်အပြီး အာဏာ"
+    },
+    {
+     "startSec": 821,
+     "title": "သာယာဝတီနဲ့ ပဋိပက္ခ"
+    },
+    {
+     "startSec": 975,
+     "title": "ထီးနန်း စွန့်လွှတ်ခြင်းနဲ့ အဆုံးသတ်"
+    },
+    {
+     "startSec": 1128,
+     "title": "ပြန်လည် သုံးသပ်ချက်"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep4-cover.png",
+   "durationSec": 1264,
+   "id": 53,
+   "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
+   "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၄",
+   "title": "နန်းမတော် မယ်နု — သာမန်ဘဝကနေ နိုင်ငံကို အုပ်ချုပ်ခဲ့သူ"
   }
  ],
  "version": 1
