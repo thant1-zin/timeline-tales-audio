@@ -2528,6 +2528,100 @@
    "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
    "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၄",
    "title": "နန်းမတော် မယ်နု — သာမန်ဘဝကနေ နိုင်ငံကို အုပ်ချုပ်ခဲ့သူ"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep5.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 71,
+     "title": "ဓာတုကလျာ မင်းသမီး"
+    },
+    {
+     "startSec": 252,
+     "title": "နတ်သျှင်နောင် မင်းသား"
+    },
+    {
+     "startSec": 439,
+     "title": "မင်းကြီးစွာနဲ့ လက်ထပ်ခြင်း"
+    },
+    {
+     "startSec": 657,
+     "title": "ဆယ်နှစ် စောင့်ဆိုင်းခြင်း"
+    },
+    {
+     "startSec": 857,
+     "title": "ပဲခူး ကျဆုံးခြင်း"
+    },
+    {
+     "startSec": 1089,
+     "title": "လက်ထပ်ပွဲနဲ့ ကွယ်လွန်ခြင်း"
+    },
+    {
+     "startSec": 1293,
+     "title": "တောင်ငူ ဘုရင်"
+    },
+    {
+     "startSec": 1542,
+     "title": "သန်လျင်နဲ့ အဆုံးသတ်"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep5-cover.png",
+   "durationSec": 1814,
+   "id": 54,
+   "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
+   "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၅",
+   "title": "နတ်သျှင်နောင် နဲ့ ဓာတုကလျာ — ကဗျာဆရာ မင်းသားရဲ့ အချစ်"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep6.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 61,
+     "title": "တောင်ငူ မင်းသား မွေးဖွားခြင်း"
+    },
+    {
+     "startSec": 273,
+     "title": "နန်းတွင်း အရှုပ် စတင်ခြင်း"
+    },
+    {
+     "startSec": 490,
+     "title": "စစ်ပွဲများ အစ"
+    },
+    {
+     "startSec": 716,
+     "title": "အထက်ပိုင်း သိမ်းပိုက်ခြင်း"
+    },
+    {
+     "startSec": 926,
+     "title": "အင်ပါယာ ကျယ်ပြန့်လာခြင်း"
+    },
+    {
+     "startSec": 1127,
+     "title": "ဘုရင် ပြောင်းလဲသွားခြင်း"
+    },
+    {
+     "startSec": 1345,
+     "title": "သမိန်စောထွတ်"
+    },
+    {
+     "startSec": 1556,
+     "title": "ကွယ်လွန်ပြီးနောက်"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep6-cover.png",
+   "durationSec": 1774,
+   "id": 55,
+   "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
+   "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၆",
+   "title": "တပင်ရွှေထီး လုပ်ကြံခံရမှု"
   }
  ],
  "version": 1
