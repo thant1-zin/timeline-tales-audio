@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Interactive LIVE v2 — Timeline Tales</title>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--blue:#0090ff;--cyan:#00e5ff;--pink:#fe2c55;--gold:#ffd166;--ink:#eaf6ff}
+  html,body{height:100%}
+  body{font-family:"Segoe UI",system-ui,"Noto Sans Myanmar",sans-serif;background:#04101f;color:var(--ink);overflow-x:hidden}
+  .app{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:18px;max-width:1280px;margin:0 auto;padding:16px;min-height:100vh}
+  body.stage-only .app{grid-template-columns:1fr;padding:0}
+  body.stage-only .panel{display:none}
+  body.allday{cursor:none}
+  body.allday .panel{display:none}
+  body.allday .app{grid-template-columns:1fr;padding:0;max-width:none}
+  body.allday .stage-wrap{height:100vh}
+
+  /* ---------- STAGE ---------- */
+  .stage-wrap{display:flex;align-items:flex-start;justify-content:center}
+  .stage{position:relative;width:min(100%,calc((100vh - 32px)*9/16));aspect-ratio:9/16;max-height:calc(100vh - 32px);
+    border-radius:22px;overflow:hidden;background:#06204a;box-shadow:0 18px 60px rgba(0,229,255,.18),0 0 0 1px rgba(0,229,255,.25);--u:4px}
+  body.allday .stage{width:min(100vw,calc(100vh*9/16));max-height:100vh;border-radius:0}
+  .stage.shake{animation:shake .5s}
+  @keyframes shake{0%,100%{transform:translate(0,0)}15%{transform:translate(-8px,3px) rotate(-.6deg)}30%{transform:translate(7px,-3px) rotate(.6deg)}45%{transform:translate(-6px,-2px)}60%{transform:translate(5px,2px)}75%{transform:translate(-3px,1px)}}
+  .bg{position:absolute;inset:0;background:
+    radial-gradient(120% 60% at 50% -10%,rgba(0,229,255,.35),transparent 60%),
+    radial-gradient(90% 50% at 85% 30%,rgba(139,92,246,.30),transparent 60%),
+    radial-gradient(90% 55% at 10% 55%,rgba(254,44,85,.16),transparent 60%),
+    linear-gradient(180deg,#072a5e 0%,#06204a 45%,#04142e 100%);
+    animation:bgShift 14s ease-in-out infinite alternate}
+  @keyframes bgShift{from{filter:hue-rotate(0deg) brightness(1)}to{filter:hue-rotate(24deg) brightness(1.12)}}
+  .particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .particles i{position:absolute;border-radius:50%;background:#bffcff;box-shadow:0 0 8px #00e5ff;opacity:.0;animation:floatUp linear infinite}
+  @keyframes floatUp{0%{transform:translateY(20px) scale(.6);opacity:0}12%{opacity:.9}85%{opacity:.7}100%{transform:translateY(-46vh) scale(1.15);opacity:0}}
+  .ring{position:absolute;border:2px solid rgba(0,229,255,.28);border-radius:50%;left:50%;transform:translateX(-50%)}
+  .ring.r1{width:78%;aspect-ratio:1;top:34%;animation:ringPulse 3.4s ease-in-out infinite}
+  .ring.r2{width:104%;aspect-ratio:1;top:26%;border-color:rgba(255,209,102,.20);animation:ringPulse 4.6s ease-in-out infinite reverse}
+  @keyframes ringPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.7}50%{transform:translateX(-50%) scale(1.045);opacity:1}}
+  .grid{position:absolute;left:-20%;right:-20%;bottom:-4%;height:34%;
+    background:linear-gradient(rgba(0,229,255,.20) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.16) 1px,transparent 1px);
+    background-size:34px 22px;transform:perspective(320px) rotateX(58deg);transform-origin:bottom;opacity:.55}
+  .floor-glow{position:absolute;left:50%;bottom:9%;width:72%;height:9%;transform:translateX(-50%);
+    background:radial-gradient(50% 50% at 50% 50%,rgba(0,229,255,.45),transparent 70%);filter:blur(6px)}
+  .disco{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:screen;
+    background:conic-gradient(from 0deg at 50% 30%,rgba(254,44,85,.35),rgba(255,209,102,.35),rgba(46,230,107,.35),rgba(0,229,255,.35),rgba(139,92,246,.35),rgba(254,44,85,.35))}
+  .stage.party .disco{opacity:1;animation:discoSpin 1.1s linear infinite}
+  @keyframes discoSpin{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+  .flash.go{animation:flashGo .45s}
+  @keyframes flashGo{0%{opacity:.85}100%{opacity:0}}
+
+  .topbar{position:absolute;top:calc(var(--u)*3);left:calc(var(--u)*3);right:calc(var(--u)*3);display:flex;align-items:center;gap:calc(var(--u)*2);z-index:30}
+  .host{display:flex;align-items:center;gap:calc(var(--u)*1.6);background:rgba(4,20,46,.55);border:1px solid rgba(0,229,255,.35);border-radius:999px;padding:calc(var(--u)*1) calc(var(--u)*3) calc(var(--u)*1) calc(var(--u)*1.2);backdrop-filter:blur(4px)}
+  .host .ava{width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd166,#d9930d);font-size:calc(var(--u)*4.4)}
+  .host b{font-size:calc(var(--u)*3.6);line-height:1.05;display:block}
+  .host small{font-size:calc(var(--u)*2.7);color:#a9d6f5}
+  .viewers{margin-left:auto;background:rgba(4,20,46,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*2.6);font-size:calc(var(--u)*3.2);font-weight:700}
+  .live-badge{background:var(--pink);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.2) calc(var(--u)*2.4);font-weight:900;font-size:calc(var(--u)*3.2);display:flex;gap:calc(var(--u)*1.2);align-items:center}
+  .live-badge i{width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);background:#fff;border-radius:50%;animation:blink 1.1s infinite}
+  @keyframes blink{50%{opacity:.25}}
+
+  /* goal bar */
+  .goal{position:absolute;top:calc(var(--u)*13.5);left:calc(var(--u)*3.5);right:calc(var(--u)*3.5);z-index:29;background:rgba(4,20,46,.62);border:1px solid rgba(255,209,102,.5);border-radius:calc(var(--u)*3);padding:calc(var(--u)*1.8) calc(var(--u)*2.6);backdrop-filter:blur(4px)}
+  .goal .glabel{display:flex;justify-content:space-between;font-size:calc(var(--u)*3.1);font-weight:800;color:#ffe9a8}
+  .goal .gbar{height:calc(var(--u)*3.4);background:rgba(255,255,255,.14);border-radius:999px;margin-top:calc(var(--u)*1.2);overflow:hidden}
+  .goal .gfill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#fe2c55,#ffd166,#2ee66b);transition:width .5s cubic-bezier(.2,.8,.3,1);box-shadow:0 0 12px rgba(255,209,102,.7)}
+  .goal.full .gfill{animation:goalGlow .5s infinite alternate}
+  @keyframes goalGlow{from{filter:brightness(1)}to{filter:brightness(1.5)}}
+
+  /* team battle */
+  .battle{position:absolute;top:calc(var(--u)*24);left:calc(var(--u)*3.5);right:calc(var(--u)*3.5);z-index:29;background:rgba(4,20,46,.62);border:1px solid rgba(0,229,255,.4);border-radius:calc(var(--u)*3);padding:calc(var(--u)*1.8) calc(var(--u)*2.6);backdrop-filter:blur(4px)}
+  .battle .bhead{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*3);font-weight:800}
+  .battle .bhead .tm-red{color:#ff8fab}.battle .bhead .tm-blue{color:#7dd3fc}
+  .battle .bhead .btimer{background:rgba(255,255,255,.12);border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*2.2);font-size:calc(var(--u)*2.8)}
+  .battle .bbar{position:relative;height:calc(var(--u)*4.2);border-radius:999px;margin-top:calc(var(--u)*1.2);overflow:hidden;display:flex;background:#123}
+  .battle .bred{height:100%;background:linear-gradient(90deg,#c40e38,#fe2c55);transition:width .6s cubic-bezier(.3,1.4,.4,1)}
+  .battle .bblue{height:100%;background:linear-gradient(90deg,#0090ff,#00e5ff);transition:width .6s cubic-bezier(.3,1.4,.4,1)}
+  .battle .bmarker{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:calc(var(--u)*4);transition:left .6s cubic-bezier(.3,1.4,.4,1);text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  .battle .bscore{display:flex;justify-content:space-between;font-size:calc(var(--u)*2.9);margin-top:calc(var(--u)*.8);color:#cfeaff;font-weight:700}
+
+  /* leaderboard */
+  .board{position:absolute;top:calc(var(--u)*40);left:calc(var(--u)*3);z-index:28;width:44%;background:rgba(4,20,46,.55);border:1px solid rgba(255,209,102,.35);border-radius:calc(var(--u)*3);padding:calc(var(--u)*1.8);backdrop-filter:blur(4px)}
+  .board h4{font-size:calc(var(--u)*3);color:#ffe9a8;margin-bottom:calc(var(--u)*1.2)}
+  .board .row{display:flex;align-items:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*.8) 0;font-size:calc(var(--u)*2.9)}
+  .board .rk{width:calc(var(--u)*5.5);text-align:center;font-size:calc(var(--u)*3.4)}
+  .board .ava{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:calc(var(--u)*3);flex:none;overflow:hidden;border:2px solid transparent}
+  .board .ava img{width:100%;height:100%;object-fit:cover}
+  .board .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+  .board .cn{color:#ffd166;font-weight:800}
+  .board .empty{font-size:calc(var(--u)*2.7);color:#a9d6f5}
+
+  /* gift feed */
+  .feed{position:absolute;top:calc(var(--u)*40);right:calc(var(--u)*3);z-index:28;width:40%;display:flex;flex-direction:column;gap:calc(var(--u)*1.4);align-items:flex-end}
+  .feed .item{display:flex;align-items:center;gap:calc(var(--u)*1.4);background:rgba(4,20,46,.6);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:calc(var(--u)*1) calc(var(--u)*2.2) calc(var(--u)*1) calc(var(--u)*1);font-size:calc(var(--u)*2.8);font-weight:700;animation:feedIn .35s cubic-bezier(.2,1.4,.4,1);max-width:100%}
+  .feed .item.out{opacity:0;transform:translateX(20%);transition:.4s}
+  @keyframes feedIn{from{opacity:0;transform:translateX(40%) scale(.8)}to{opacity:1;transform:none}}
+  .feed .ava{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:calc(var(--u)*3);flex:none;overflow:hidden}
+  .feed .ava img{width:100%;height:100%;object-fit:cover}
+  .feed .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .combo{position:absolute;top:calc(var(--u)*41);left:50%;transform:translateX(-50%) scale(0);z-index:31;font-weight:900;font-size:calc(var(--u)*7);color:#ffd166;text-shadow:0 0 18px rgba(255,122,0,.9),0 3px 0 #c40e38;transition:transform .18s cubic-bezier(.2,1.6,.4,1)}
+  .combo.show{transform:translateX(-50%) scale(1)}
+  .combo.hot{animation:comboPulse .4s infinite alternate}
+  @keyframes comboPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.14) rotate(-2deg)}}
+  .tapchip{position:absolute;left:calc(var(--u)*3);bottom:calc(var(--u)*24);z-index:28;background:rgba(4,20,46,.6);border:1px solid rgba(254,44,85,.5);border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*2.6);font-size:calc(var(--u)*3);font-weight:800;color:#ffb3c9}
+  .conn-pill{position:absolute;left:calc(var(--u)*3);bottom:calc(var(--u)*17.5);z-index:28;display:flex;align-items:center;gap:calc(var(--u)*1.4);background:rgba(4,20,46,.6);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:calc(var(--u)*1.1) calc(var(--u)*2.4);font-size:calc(var(--u)*2.7);font-weight:700}
+  .conn-pill i{width:calc(var(--u)*2);height:calc(var(--u)*2);border-radius:50%;background:#94a3b8}
+  .conn-pill.on i{background:#2ee66b;box-shadow:0 0 8px #2ee66b}
+  .conn-pill.wait i{background:#ffd166;box-shadow:0 0 8px #ffd166}
+  .conn-pill.err i{background:#fe2c55;box-shadow:0 0 8px #fe2c55}
+
+  .stage-title{position:absolute;top:calc(var(--u)*60);left:27%;right:27%;text-align:center;z-index:5;pointer-events:none}
+  .stage-title h1{font-size:calc(var(--u)*3.9);letter-spacing:.5px;text-shadow:0 2px 14px rgba(0,229,255,.55)}
+  .stage-title p{font-size:calc(var(--u)*2.6);color:#bfe9ff;margin-top:calc(var(--u)*.6)}
+  .stage-title p.ai-badge{display:inline-block;font-size:calc(var(--u)*2.2);font-weight:700;color:#ffe9a8;background:rgba(4,20,46,.55);border:1px solid rgba(255,209,102,.45);border-radius:999px;padding:calc(var(--u)*.7) calc(var(--u)*2);margin-top:calc(var(--u)*1)}
+  .demo-badge{position:absolute;top:calc(var(--u)*24);left:50%;transform:translateX(-50%);z-index:30;background:#fe2c55;color:#fff;font-weight:800;font-size:calc(var(--u)*2.6);border-radius:999px;padding:calc(var(--u)*1) calc(var(--u)*3);box-shadow:0 4px 18px rgba(254,44,85,.5)}
+
+  /* mascot */
+  .mascot{position:absolute;left:50%;bottom:15%;width:56%;transform:translateX(-50%);z-index:12;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+  .mascot-bob{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 92%}
+  @keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-2.2%) scale(.99,1.015)}}
+  .mascot svg{width:100%;height:auto;display:block;overflow:visible}
+  .mascot .arm-l{transform-origin:74px 226px}.mascot .arm-r{transform-origin:226px 226px}
+  .face{display:none}.face.on{display:block}
+  .mascot.dance .mascot-bob{animation:dance .42s ease-in-out infinite}
+  @keyframes dance{0%,100%{transform:translateY(0) scale(1.06,.9) rotate(-3deg)}50%{transform:translateY(-7%) scale(.94,1.08) rotate(3deg)}}
+  .mascot.dance .arm-l{animation:armWave .42s ease-in-out infinite}
+  .mascot.dance .arm-r{animation:armWave .42s ease-in-out infinite reverse}
+  @keyframes armWave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-38deg)}}
+  .mascot.bigdance .mascot-bob{animation:bigdance .8s ease-in-out infinite}
+  @keyframes bigdance{0%{transform:translateY(0) scale(1.1,.86) rotate(0)}25%{transform:translateY(-9%) scale(.92,1.1) rotate(10deg)}50%{transform:translateY(0) scale(1.12,.84) rotate(0)}75%{transform:translateY(-9%) scale(.92,1.1) rotate(-10deg)}100%{transform:translateY(0) scale(1.1,.86) rotate(0)}}
+  .mascot.bigdance .arm-l,.mascot.bigdance .arm-r{animation:armWave .3s ease-in-out infinite}
+  .mascot.party .mascot-bob{animation:bigdance .55s ease-in-out infinite}
+  .mascot.jump .mascot-bob{animation:jump .38s ease-in-out 3}
+  @keyframes jump{0%,100%{transform:translateY(0) scale(1.08,.88)}45%{transform:translateY(-16%) scale(.94,1.1)}}
+  .mascot.backflip .mascot-bob{animation:backflip .9s cubic-bezier(.3,.6,.4,1)}
+  @keyframes backflip{0%{transform:translateY(0) rotate(0) scale(1.08,.88)}35%{transform:translateY(-22%) rotate(-180deg) scale(.95,1.05)}70%{transform:translateY(-8%) rotate(-330deg)}100%{transform:translateY(0) rotate(-360deg) scale(1.08,.88)}}
+  .mascot.tornado .mascot-bob{animation:tornado 1.1s ease-in-out}
+  @keyframes tornado{0%{transform:rotate(0) scale(1)}30%{transform:rotate(360deg) scale(.82,1.18)}60%{transform:rotate(720deg) scale(.82,1.18)}100%{transform:rotate(1080deg) scale(1)}}
+  .mascot.bow .mascot-bob{animation:bow 1.4s ease-in-out 2}
+  @keyframes bow{0%,100%{transform:rotate(0)}45%{transform:rotate(7deg) translateY(3%) scale(1.02,.96)}}
+  .mascot.wave .arm-r{animation:armWave .45s ease-in-out 4}
+  .mascot.dizzy .mascot-bob{animation:dizzy .5s ease-in-out 3}
+  @keyframes dizzy{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .mascot.grow .mascot-bob{animation:grow 1.2s ease-in-out}
+  @keyframes grow{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+  .topcrown{position:absolute;left:calc(50% + var(--u)*17);bottom:calc(15% + var(--u)*30);z-index:13;display:none;flex-direction:column;align-items:center;gap:calc(var(--u)*.6)}
+  .topcrown.show{display:flex;animation:crownFloat 2s ease-in-out infinite}
+  @keyframes crownFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+  .topcrown .crown{font-size:calc(var(--u)*6);filter:drop-shadow(0 0 8px gold)}
+  .topcrown .ava{width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:calc(var(--u)*5);border:3px solid #ffd166;box-shadow:0 0 16px rgba(255,209,102,.8);overflow:hidden}
+  .topcrown .ava img{width:100%;height:100%;object-fit:cover}
+  .topcrown .nm{font-size:calc(var(--u)*2.6);font-weight:800;color:#ffe9a8;text-shadow:0 1px 4px #000;max-width:calc(var(--u)*22);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* vehicle */
+  .vehicle{position:absolute;left:0;bottom:16.5%;width:62%;z-index:14;transform:translateX(-130%);pointer-events:none}
+  .vehicle.ride{animation:rideAcross 3.6s cubic-bezier(.25,.7,.35,1) forwards}
+  .vehicle.fly{bottom:52%;animation:flyAcross 4.2s cubic-bezier(.3,.6,.4,1) forwards}
+  @keyframes rideAcross{0%{transform:translateX(-130%)}18%{transform:translateX(-12%)}72%{transform:translateX(58%)}100%{transform:translateX(185%)}}
+  @keyframes flyAcross{0%{transform:translate(-130%,6%) rotate(-2deg)}50%{transform:translate(38%,-7%) rotate(1.5deg)}100%{transform:translate(195%,3%) rotate(-1deg)}}
+  .vehicle .vlabel{position:absolute;left:50%;top:-16%;transform:translateX(-50%);background:linear-gradient(90deg,#fe2c55,#ffd166);color:#20103a;font-weight:900;font-size:calc(var(--u)*3.4);border-radius:999px;padding:calc(var(--u)*.9) calc(var(--u)*2.6);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .vehicle .vrider{position:absolute;left:44%;top:6%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.4);z-index:2}
+  .vehicle .vrider .ava{width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:calc(var(--u)*4.6);border:3px solid #fff;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .vehicle .vrider .ava img{width:100%;height:100%;object-fit:cover}
+  .vehicle .vrider .nm{font-size:calc(var(--u)*2.8);font-weight:800;text-shadow:0 1px 5px #000;max-width:calc(var(--u)*26);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vehicle .vbanner{position:absolute;right:96%;top:26%;background:rgba(255,209,102,.95);color:#5a3a00;font-weight:900;font-size:calc(var(--u)*3);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1) calc(var(--u)*2.4);white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .vehicle svg{width:100%;height:auto;display:block;overflow:visible}
+  .vehicle .flame{position:absolute;left:-9%;bottom:22%;font-size:calc(var(--u)*7);animation:flameFlick .18s infinite alternate}
+  @keyframes flameFlick{from{transform:scaleX(.8) rotate(-4deg)}to{transform:scaleX(1.25) rotate(3deg)}}
+
+  /* lucky wheel */
+  .wheel-wrap{position:absolute;inset:0;z-index:40;display:none;place-items:center;background:rgba(2,10,26,.45)}
+  .wheel-wrap.show{display:grid}
+  .wheel-box{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2)}
+  .wheel-title{font-size:calc(var(--u)*5);font-weight:900;color:#ffe9a8;text-shadow:0 0 16px rgba(255,209,102,.8)}
+  .wheel-disc{position:relative;width:calc(var(--u)*62);height:calc(var(--u)*62);border-radius:50%;border:calc(var(--u)*1.6) solid #ffd166;box-shadow:0 0 34px rgba(255,209,102,.55),inset 0 0 24px rgba(0,0,0,.35);
+    background:conic-gradient(#fe2c55 0 60deg,#ffd166 60deg 120deg,#00e5ff 120deg 180deg,#2ee66b 180deg 240deg,#8b5cf6 240deg 300deg,#ff8fab 300deg 360deg);
+    transition:transform 4.2s cubic-bezier(.12,.8,.16,1)}
+  .wheel-disc .seg{position:absolute;left:50%;top:50%;font-size:calc(var(--u)*4.6);transform-origin:0 0}
+  .wheel-disc .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22%;height:22%;border-radius:50%;background:#0b2c52;border:3px solid #fff;display:grid;place-items:center;font-size:calc(var(--u)*5)}
+  .wheel-pointer{font-size:calc(var(--u)*6);margin-bottom:calc(var(--u)*-3);z-index:2;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+  .wheel-result{font-size:calc(var(--u)*4.2);font-weight:900;color:#fff;text-shadow:0 2px 10px #000;min-height:calc(var(--u)*5.4);text-align:center}
+
+  .bubble{position:absolute;left:50%;bottom:calc(15% + var(--u)*34);transform:translateX(-50%) translateY(8px) scale(.9);z-index:20;background:#fff;color:#123;border-radius:calc(var(--u)*3.4);padding:calc(var(--u)*1.8) calc(var(--u)*3);max-width:82%;font-size:calc(var(--u)*3.4);font-weight:700;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .bubble.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+  .bubble small{display:block;color:#fe2c55;font-size:calc(var(--u)*2.7);font-weight:900}
+  .banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.7);z-index:35;background:linear-gradient(90deg,#fe2c55,#ffd166);color:#20103a;font-weight:900;font-size:calc(var(--u)*4.6);border-radius:999px;padding:calc(var(--u)*2) calc(var(--u)*4.4);opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,1.5,.4,1);text-align:center;max-width:90%;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .fx{position:absolute;inset:0;z-index:25;pointer-events:none;overflow:hidden}
+  .heart{position:absolute;color:#fe2c55;text-shadow:0 0 10px rgba(254,44,85,.7)}
+  .confetti{position:absolute;width:9px;height:13px;border-radius:2px}
+  .rosefall{position:absolute;font-size:20px}
+  .gift-toast{position:absolute;left:50%;bottom:calc(var(--u)*15);transform:translateX(-50%) translateY(16px);z-index:33;display:flex;align-items:center;gap:calc(var(--u)*2);background:rgba(4,20,46,.78);border:1px solid rgba(255,209,102,.55);border-radius:999px;padding:calc(var(--u)*1.4) calc(var(--u)*3.4) calc(var(--u)*1.4) calc(var(--u)*1.4);opacity:0;transition:.3s;max-width:92%}
+  .gift-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .gift-toast .ava{width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:calc(var(--u)*4);flex:none;overflow:hidden}
+  .gift-toast .ava img{width:100%;height:100%;object-fit:cover}
+  .gift-toast b{font-size:calc(var(--u)*3.4);display:block;line-height:1.1}
+  .gift-toast span{font-size:calc(var(--u)*2.9);color:#ffe9a8}
+  .menu{position:absolute;left:calc(var(--u)*3);right:calc(var(--u)*3);bottom:calc(var(--u)*2.4);z-index:15;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.6)}
+  .menu>div{background:rgba(4,20,46,.6);border:1px solid rgba(0,229,255,.3);border-radius:calc(var(--u)*2.6);text-align:center;padding:calc(var(--u)*1.4) calc(var(--u)*.6);backdrop-filter:blur(3px)}
+  .menu .ic{font-size:calc(var(--u)*4.6)}
+  .menu b{display:block;font-size:calc(var(--u)*2.8);margin-top:calc(var(--u)*.4)}
+  .menu span{font-size:calc(var(--u)*2.4);color:#a9d6f5}
+
+  /* ---------- PANEL ---------- */
+  .panel{min-width:0}
+  .panel h2{font-size:24px;margin-bottom:6px}
+  .panel .sub{color:#a9d6f5;font-size:14px;line-height:1.65;margin-bottom:14px}
+  .card{background:#081c38;border:1px solid rgba(0,229,255,.22);border-radius:16px;padding:16px;margin-bottom:14px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{font-size:13.5px;color:#cfeaff;line-height:1.65}
+  .test-tag{background:#2ee66b;color:#06281a;font-size:11px;font-weight:900;border-radius:999px;padding:3px 10px;vertical-align:2px;margin-right:6px}
+  .btn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .gift-btn{display:flex;gap:10px;align-items:center;text-align:left;background:#0b2c52;border:1px solid rgba(0,229,255,.3);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit}
+  .gift-btn:hover{border-color:#00e5ff;background:#0e3868}
+  .gift-btn .ic{font-size:22px}
+  .gift-btn b{display:block;font-size:14px}
+  .gift-btn span span{font-size:11.5px;color:#a9d6f5}
+  .gift-btn.rose{border-color:rgba(254,44,85,.6)}
+  .gift-btn.big{border-color:rgba(255,209,102,.6)}
+  .gift-btn.on{background:#14532d;border-color:#2ee66b}
+  .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .row input{flex:1;min-width:150px;background:#04142e;border:1px solid rgba(0,229,255,.3);border-radius:10px;color:var(--ink);padding:10px 12px;font:inherit;font-size:13.5px}
+  .btn{background:var(--blue);border:none;color:#fff;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;font-size:13.5px}
+  .btn:hover{background:#1aa1ff}
+  .btn.ghost{background:#0b2c52;border:1px solid rgba(0,229,255,.35)}
+  .btn.danger{background:#c40e38}
+  .btn.allday{background:#3b2d8f}
+  .btn.on{background:#14532d}
+  .queue-line{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:#a9d6f5;font-weight:600;flex-wrap:wrap}
+  .queue-chip{background:rgba(0,229,255,.16);border:1px solid rgba(0,229,255,.45);color:#c8f4ff;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:700}
+  .status{display:flex;align-items:center;gap:9px;margin-top:12px;background:#04142e;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-size:13px;color:#cfeaff}
+  .status i{width:10px;height:10px;border-radius:50%;background:#94a3b8;flex:none}
+  .status.on i{background:#2ee66b;box-shadow:0 0 8px #2ee66b}
+  .status.wait i{background:#ffd166;box-shadow:0 0 8px #ffd166}
+  .status.err i{background:#fe2c55;box-shadow:0 0 8px #fe2c55}
+  .note{font-size:12.5px;color:#a9d6f5;line-height:1.7;margin-top:10px}
+  .toggles{display:flex;gap:8px;flex-wrap:wrap}
+  .readme details summary{cursor:pointer;font-weight:800;font-size:15px}
+  .readme ol{margin:10px 0 0 20px;font-size:13.5px;line-height:1.75;color:#cfeaff}
+  .readme .warn{margin-top:12px;background:rgba(254,44,85,.12);border:1px solid rgba(254,44,85,.45);border-radius:12px;padding:12px;font-size:13px;line-height:1.7}
+  @media (max-width:860px){.app{grid-template-columns:1fr}.stage{width:min(100%,calc((100vh - 24px)*9/16))}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= STAGE ================= -->
+  <div class="stage-wrap">
+    <div class="stage" id="stage" aria-label="Interactive LIVE stage v2">
+      <div class="bg"></div>
+      <div class="particles" id="particles"></div>
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <div class="grid"></div>
+      <div class="floor-glow"></div>
+      <div class="disco"></div>
+      <div class="flash" id="flash"></div>
+
+      <div class="topbar">
+        <div class="host"><div class="ava">🛕</div><div><b id="hostName">Timeline Tales</b><small id="hostHandle">@timelinetalesofficialmm</small></div></div>
+        <div class="viewers">👁 <span id="viewerCount">0</span></div>
+        <div class="live-badge"><i></i>LIVE</div>
+      </div>
+
+      <div class="goal" id="goalBox">
+        <div class="glabel"><span id="goalText">🎉 Dance Party အတွက် Rose ၅၀ လိုတယ်</span><span id="goalCount">0/50</span></div>
+        <div class="gbar"><div class="gfill" id="goalFill"></div></div>
+      </div>
+
+      <div class="battle">
+        <div class="bhead"><span class="tm-red">🔴 အနီအသင်း</span><span class="btimer">⏱ <span id="battleTimer">60</span>s · အလှည့် <span id="battleRound">1</span></span><span class="tm-blue">အပြာအသင်း 🔵</span></div>
+        <div class="bbar"><div class="bred" id="battleRed" style="width:50%"></div><div class="bblue" id="battleBlue" style="width:50%"></div><div class="bmarker" id="battleMarker" style="left:50%">🪢</div></div>
+        <div class="bscore"><span id="redScore">0</span><span>အနိုင်ရတဲ့အသင်းကို 🏆</span><span id="blueScore">0</span></div>
+      </div>
+
+      <div class="combo" id="combo">🔥 x2</div>
+
+      <div class="board">
+        <h4>🏆 Top Gifters</h4>
+        <div id="boardRows"><div class="empty">Gift ပို့ရင် ဒီမှာ ပေါ်လာမယ်</div></div>
+      </div>
+
+      <div class="feed" id="feed"></div>
+
+      <div class="stage-title">
+        <h1>Interactive LIVE</h1>
+        <p>Rose ပို့ရင် စီးပြမယ် · Gift ပို့ရင် ကပြမယ်!</p>
+        <p class="ai-badge">🤖 AI mascot · 🎙 <span id="aiHost">Thant</span> ကိုယ်တိုင် host လုပ်နေပါတယ်</p>
+      </div>
+      <div class="demo-badge" id="demoBadge" hidden>🧪 DEMO — viewer အတုတွေနဲ့ စမ်းနေတာ</div>
+
+      <div class="bubble" id="bubble"><small id="bubbleName"></small><span id="bubbleText"></span></div>
+      <div class="banner" id="banner">🙏 ကျေးဇူးတင်ပါတယ်</div>
+
+      <!-- Golden pagoda mascot with expressive faces -->
+      <div class="mascot" id="mascot">
+        <div class="mascot-bob">
+        <svg viewBox="0 0 300 370" role="img" aria-label="Golden pagoda mascot">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#f7c948"/><stop offset="1" stop-color="#d9930d"/>
+            </linearGradient>
+            <linearGradient id="goldDark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f2b63c"/><stop offset="1" stop-color="#b96f04"/>
+            </linearGradient>
+          </defs>
+          <rect x="118" y="318" width="20" height="30" rx="9" fill="#8a5a12"/>
+          <rect x="162" y="318" width="20" height="30" rx="9" fill="#8a5a12"/>
+          <ellipse cx="124" cy="352" rx="24" ry="10" fill="#123a6b"/>
+          <ellipse cx="176" cy="352" rx="24" ry="10" fill="#123a6b"/>
+          <ellipse cx="124" cy="348" rx="24" ry="9" fill="#1b5fb8"/>
+          <ellipse cx="176" cy="348" rx="24" ry="9" fill="#1b5fb8"/>
+          <g class="arm arm-l">
+            <path d="M74 226 Q34 240 30 282" fill="none" stroke="#d9930d" stroke-width="19" stroke-linecap="round"/>
+            <circle cx="30" cy="286" r="15" fill="#ffd166" stroke="#b96f04" stroke-width="3"/>
+          </g>
+          <g class="arm arm-r">
+            <path d="M226 226 Q266 240 270 282" fill="none" stroke="#d9930d" stroke-width="19" stroke-linecap="round"/>
+            <circle cx="270" cy="286" r="15" fill="#ffd166" stroke="#b96f04" stroke-width="3"/>
+          </g>
+          <rect x="136" y="30" width="28" height="152" rx="10" fill="url(#goldDark)"/>
+          <path d="M150 8 L158 34 L142 34 Z" fill="url(#gold)"/>
+          <circle cx="150" cy="42" r="9" fill="#ffd166" stroke="#b96f04" stroke-width="2.5"/>
+          <path d="M112 78 Q150 44 188 78 L196 92 L104 92 Z" fill="url(#gold)"/>
+          <rect x="100" y="92" width="100" height="12" rx="6" fill="url(#goldDark)"/>
+          <path d="M96 140 Q150 100 204 140 L214 156 L86 156 Z" fill="url(#gold)"/>
+          <rect x="82" y="156" width="136" height="13" rx="6" fill="url(#goldDark)"/>
+          <path d="M150 169 C96 169 66 214 62 268 L58 312 Q58 326 74 326 L226 326 Q242 326 242 312 L238 268 C234 214 204 169 150 169 Z" fill="url(#gold)"/>
+          <path d="M62 292 L238 292 L240 312 Q240 326 226 326 L74 326 Q60 326 60 312 Z" fill="url(#goldDark)" opacity=".85"/>
+          <circle cx="150" cy="196" r="7" fill="#fe2c55"/>
+          <circle cx="150" cy="196" r="3" fill="#ffd3de"/>
+          <!-- faces -->
+          <g class="face face-happy on">
+            <ellipse cx="118" cy="238" rx="10" ry="13" fill="#3a2403"/><circle cx="121.5" cy="233" r="3.6" fill="#fff"/>
+            <ellipse cx="182" cy="238" rx="10" ry="13" fill="#3a2403"/><circle cx="185.5" cy="233" r="3.6" fill="#fff"/>
+            <path d="M132 260 Q150 278 168 260" fill="none" stroke="#7a4a06" stroke-width="6" stroke-linecap="round"/>
+            <path d="M104 216 Q118 208 132 215" fill="none" stroke="#7a4a06" stroke-width="5" stroke-linecap="round"/>
+            <path d="M168 215 Q182 208 196 216" fill="none" stroke="#7a4a06" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g class="face face-love">
+            <path d="M118 250 C100 232 104 216 118 222 C132 216 136 232 118 250Z" fill="#fe2c55"/>
+            <path d="M182 250 C164 232 168 216 182 222 C196 216 200 232 182 250Z" fill="#fe2c55"/>
+            <path d="M130 262 Q150 284 170 262 Q150 272 130 262Z" fill="#7a4a06"/>
+          </g>
+          <g class="face face-excited">
+            <path d="M118 222 l4.5 10 11 1.2 -8.2 7.4 2.4 10.8 -9.7 -5.6 -9.7 5.6 2.4 -10.8 -8.2 -7.4 11 -1.2Z" fill="#3a2403"/>
+            <path d="M182 222 l4.5 10 11 1.2 -8.2 7.4 2.4 10.8 -9.7 -5.6 -9.7 5.6 2.4 -10.8 -8.2 -7.4 11 -1.2Z" fill="#3a2403"/>
+            <ellipse cx="150" cy="268" rx="13" ry="10" fill="#7a4a06"/>
+            <ellipse cx="150" cy="272" rx="8" ry="4.5" fill="#ff8fab"/>
+          </g>
+          <g class="face face-dizzy">
+            <path d="M108 228 L128 248 M128 228 L108 248" stroke="#3a2403" stroke-width="6" stroke-linecap="round"/>
+            <path d="M172 228 L192 248 M192 228 L172 248" stroke="#3a2403" stroke-width="6" stroke-linecap="round"/>
+            <path d="M134 268 Q142 260 150 268 Q158 276 166 268" fill="none" stroke="#7a4a06" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="96" cy="262" rx="13" ry="8" fill="#ff8fab" opacity=".75"/>
+          <ellipse cx="204" cy="262" rx="13" ry="8" fill="#ff8fab" opacity=".75"/>
+        </svg>
+        </div>
+      </div>
+      <div class="topcrown" id="topCrown"><div class="crown">👑</div><div class="ava" id="topCrownAva">A</div><div class="nm" id="topCrownName"></div></div>
+
+      <!-- Vehicle (ride animations) -->
+      <div class="vehicle" id="vehicle">
+        <div class="vlabel" id="vehicleLabel">🚗 ကား</div>
+        <div class="vbanner" id="vehicleBanner" style="display:none"></div>
+        <div class="vrider"><div class="ava" id="vehicleAva">A</div><div class="nm" id="vehicleName">Viewer</div></div>
+        <div class="flame" id="vehicleFlame" style="display:none">🔥</div>
+        <div id="vehicleArt"></div>
+      </div>
+
+      <!-- Lucky wheel -->
+      <div class="wheel-wrap" id="wheelWrap">
+        <div class="wheel-box">
+          <div class="wheel-title">🎡 Lucky Wheel!</div>
+          <div class="wheel-pointer">▼</div>
+          <div class="wheel-disc" id="wheelDisc"><div class="hub">🎁</div></div>
+          <div class="wheel-result" id="wheelResult"></div>
+        </div>
+      </div>
+
+      <div class="fx" id="fx"></div>
+
+      <div class="tapchip">♥ Tap <span id="likeCount">0</span> · နောက် 💥 အတွက် <span id="tapLeft">100</span></div>
+      <div class="conn-pill" id="stageConn" title="TikFinity connection status"><i></i><span id="stageConnText">TikFinity</span></div>
+
+      <div class="gift-toast" id="toast">
+        <div class="ava" id="toastAva">A</div>
+        <div><b id="toastName">Viewer</b><span id="toastText">Rose ပို့လိုက်တယ် 🌹</span></div>
+      </div>
+
+      <div class="menu">
+        <div><div class="ic">🌹</div><b>Rose</b><span>စက်ဘီး/ကား စီးမယ်</span></div>
+        <div><div class="ic">💗</div><b>Gift</b><span>ကပြမယ်</span></div>
+        <div><div class="ic">🎡</div><b>100+ coins</b><span>Lucky Wheel</span></div>
+        <div><div class="ic">♥</div><b>Tap 100</b><span>အသည်း ပေါက်ကွဲမယ်</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PANEL ================= -->
+  <aside class="panel">
+    <h2>🎬 TikTok Interactive LIVE <span style="color:#ffd166">v2</span></h2>
+    <p class="sub">v2 မှာ Goal Bar (Dance Party)၊ အနီ vs အပြာ Team Battle၊ Top Gifter Leaderboard၊ Lucky Wheel၊ Combo၊ ကား/လေယာဉ် upgrade တွေ အကုန်ပါတယ် Thant။ <b>Auto Demo</b> ဖွင့်ထားရင် viewer အတုတွေ အလိုအလျောက် gift ပို့နေတာ ထိုင်ကြည့်လို့ရတယ်။</p>
+
+    <section class="card">
+      <h3><span class="test-tag">Test Mode</span> စမ်းသပ်ရန် ခလုတ်များ</h3>
+      <p>Viewer အတုတွေနဲ့ event တွေ simulate လုပ်ပေးတယ်။ အင်တာနက်မလိုဘူး။</p>
+      <div class="btn-grid">
+        <button class="gift-btn rose" data-test="rose1"><span class="ic">🌹</span><span><b>Rose x1</b><span>စက်ဘီး စီးမယ်</span></span></button>
+        <button class="gift-btn rose" data-test="rose5"><span class="ic">🌹🌹</span><span><b>Rose x5 Combo</b><span>ကား စီးမယ်</span></span></button>
+        <button class="gift-btn big" data-test="super"><span class="ic">🏎️</span><span><b>Supercar Gift</b><span>50 coins · မီးတောက်နဲ့</span></span></button>
+        <button class="gift-btn big" data-test="plane"><span class="ic">✈️</span><span><b>Airplane Gift</b><span>500 coins · Wheel ပါ</span></span></button>
+        <button class="gift-btn" data-test="small"><span class="ic">💗</span><span><b>Heart Me</b><span>ကပြမယ်</span></span></button>
+        <button class="gift-btn big" data-test="big"><span class="ic">🌌</span><span><b>Galaxy</b><span>1,000 coins · အကြီးစား</span></span></button>
+        <button class="gift-btn" data-test="like100"><span class="ic">♥💥</span><span><b>Like Burst x100</b><span>အသည်း ပေါက်ကွဲမယ်</span></span></button>
+        <button class="gift-btn" data-test="like"><span class="ic">♥</span><span><b>Like x1</b><span>ခုန်ပြမယ်</span></span></button>
+        <button class="gift-btn" data-test="join"><span class="ic">👋</span><span><b>Viewer ဝင်လာတယ်</b><span>နှုတ်ဆက်မယ်</span></span></button>
+        <button class="gift-btn" data-test="follow"><span class="ic">➕</span><span><b>Follow</b><span>ကျေးဇူးတင်မယ်</span></span></button>
+        <button class="gift-btn" data-test="chat"><span class="ic">💬</span><span><b>Chat</b><span>စာတို ပေါ်လာမယ်</span></span></button>
+        <button class="gift-btn" data-test="cmd"><span class="ic">⌨️</span><span><b>Chat Command</b><span>!red / !blue / !dance / !car / !wave</span></span></button>
+        <button class="gift-btn big" data-test="party"><span class="ic">🎉</span><span><b>Dance Party!</b><span>Goal ပြည့်တဲ့ effect</span></span></button>
+        <button class="gift-btn" id="autoDemoBtn"><span class="ic">🤖</span><span><b>Auto Demo</b><span>အလိုအလျောက် စမ်းမယ်</span></span></button>
+      </div>
+      <div class="row">
+        <input type="text" id="customName" placeholder="ကိုယ့်နာမည် ထည့်စမ်းရန် (ဥပမာ Thant)" maxlength="24">
+        <input type="text" id="customChat" placeholder="Chat စာတို… (!dance လို့လည်း ရတယ်)" maxlength="80">
+        <button class="btn" id="sendChat">ပို့မယ်</button>
+      </div>
+      <div class="queue-line"><span>⏳ Queue:</span><span id="queueList">ဘာမှ မရှိသေးဘူး</span></div>
+    </section>
+
+    <section class="card">
+      <h3>⚙️ တကယ့် TikTok LIVE နဲ့ ချိတ်ရန်</h3>
+      <p>TikFinity ကနေတစ်ဆင့် ချိတ်တယ်။ LIVE လွှင့်နေတုန်း username ထည့်ပြီး ချိတ်လိုက်ရင် gift / like / follow / chat / viewer ဝင်လာတာတွေ အကုန် v2 mechanic တွေနဲ့ အလိုအလျောက် အလုပ်လုပ်မယ်။ မချိတ်နိုင်ရင်လည်း Test Mode က ဆက်အလုပ်လုပ်တယ်။</p>
+      <div class="row" style="margin-top:0">
+        <input type="text" id="hostNameInput" placeholder="Host နာမည် (stage မှာပြမယ်)" maxlength="30" autocomplete="off">
+        <input type="text" id="hostHandleInput" placeholder="Main account @handle" maxlength="40" autocomplete="off">
+      </div>
+      <div class="row" style="margin-top:0">
+        <input type="text" id="ttUser" placeholder="Main account TikTok username (@ မပါ)" maxlength="40" autocomplete="off">
+        <button class="btn" id="connectBtn">ချိတ်မယ်</button>
+        <button class="btn danger" id="disconnectBtn" hidden>ဖြုတ်မယ်</button>
+      </div>
+      <div class="status" id="connStatus"><i></i><span>မချိတ်ရသေးဘူး — Test Mode နဲ့ စမ်းလို့ရပါတယ်</span></div>
+      <p class="note">မှတ်ချက်: ပြတ်သွားရင် <b>အလိုအလျောက် ပြန်ချိတ်မယ်</b> (၂ စက္ကန့်ကနေ စပြီး အကြာဆုံး ၁ မိနစ်ခြား၊ backoff နဲ့) — stage အောက်ဘယ်ဘက်က dot က အစိမ်းဆို ချိတ်ပြီ၊ အဝါဆို စောင့်နေတယ်၊ အနီဆို ပြန်ချိတ်ဖို့ စောင့်နေတယ်လို့ ပြမယ်။</p>
+    </section>
+
+    <section class="card">
+      <h3>🎛️ ထိန်းချုပ်ရန်</h3>
+      <div class="toggles">
+        <button class="btn ghost" id="soundBtn">🔊 အသံ: ဖွင့်ထား</button>
+        <button class="btn ghost" id="stageOnlyBtn">🖥️ Stage ပဲ ပြမယ် (OBS အတွက်)</button>
+        <button class="btn allday" id="allDayBtn">🌙 တစ်နေကုန် mode: ပိတ်ထား</button>
+      </div>
+      <div class="status" id="idleStatus"><i></i><span>Idle loop: gift မလာရင် စေတီလေး သူ့ဘာသာ လှုပ်ရှားပြမယ်</span></div>
+      <div class="status" id="wakeStatus"><i></i><span>Wake lock: တစ်နေကုန် mode ဖွင့်မှ screen မအိပ်အောင် ကြိုးစားမယ်</span></div>
+      <div class="status" id="hostStatus"><i></i><span>🎙 Host check-in: LIVE မှာ mic ဖွင့်ထားပြီး chat ကို နှုတ်ဆက်ပါ၊ gift ပေးသူတွေကို နာမည်ခေါ် ကျေးဇူးတင်ပါ</span></div>
+      <p class="note"><b>TikTok စည်းမျဉ်း (အရေးကြီး):</b> လူမရှိဘဲ automation နဲ့ပဲ လည်နေတဲ့ LIVE ကို TikTok က inauthentic လို့ သတ်မှတ်ပြီး gift/reach လျှော့တာ၊ LIVE ပိတ်တာမျိုး လုပ်နိုင်တယ်။ ဒါကြောင့် — ① LIVE မစခင် <b>AI-generated label</b> ဖွင့်ပါ ② <b>mic ဖွင့်ပြီး ကိုယ်တိုင် စကားပြော host လုပ်ပါ</b> (စေတီလေးက ကပြမယ်၊ Thant က နှုတ်ဆက်မယ်) ③ ခဏထွက်ရင် <b>Pause LIVE</b> သုံးပါ၊ နာရီများစွာ ပစ်မထားပါနဲ့ ④ Real LIVE ချိတ်ထားချိန်မှာ <b>Auto Demo အလိုအလျောက် ပိတ်သွားမယ်</b> (viewer အတုတွေ တကယ့် LIVE ထဲ မဝင်အောင်)။</p>
+      <p class="note"><b>Chat commands:</b> viewer တွေက chat မှာ <b>!red</b> (အနီအသင်း)၊ <b>!blue</b> (အပြာအသင်း) လို့ ရိုက်ပြီး အသင်း ကိုယ်တိုင် ရွေးနိုင်တယ် — မရွေးရင် ပထမ gift မှာ အလိုအလျောက် ချပေးမယ်။ <b>!dance</b> (ကပြမယ်)၊ <b>!car</b> (ကားစီးမယ်)၊ <b>!wave</b> (လက်ဝှေ့ယမ်းမယ်) လည်း ရတယ်။</p>
+      <p class="note"><b>တစ်နေကုန် mode:</b> Test panel နဲ့ cursor ကို ဖျောက်ပြီး stage ပဲ အပြည့်ပြမယ်၊ idle loop + battle timer တွေ ဆက်လည်နေမယ်။ ပြန်ထွက်ချင်ရင် <b>Esc</b> နှိပ် ဒါမှမဟုတ် stage ကို <b>နှစ်ချက် နှိပ်</b> ပါ။</p>
+    </section>
+
+    <section class="card readme">
+      <details open>
+        <summary>📖 README — တစ်နေကုန် အလိုအလျောက် လွှင့်နည်း</summary>
+        <ol>
+          <li><b>Laptop ကို အသုံးပြုပါ</b> — ဒီ page ကို laptop browser မှာဖွင့်၊ TikTok username ထည့်ပြီး အရင် ချိတ်ပါ (dot အစိမ်းဖြစ်တာ စောင့်ပါ)၊ ပြီးမှ <b>တစ်နေကုန် mode</b> ဖွင့်ပါ။</li>
+          <li><b>OBS နဲ့ ယူပါ</b> — OBS မှာ Browser Source ဒါမှမဟုတ် Window Capture ထည့်ပြီး canvas ကို <b>1080×1920 (9:16)</b> ထားပါ။</li>
+          <li><b>TikTok LIVE Studio ရှိရင်</b> — OBS Virtual Camera ကို ဖွင့်ပြီး LIVE Studio ထဲမှာ camera အဖြစ် ရွေးပါ။</li>
+          <li><b>အားသွင်းကြိုး အမြဲ တပ်ထားပါ</b> — Windows Settings မှာ plugged-in အခြေအနေအတွက် <b>Sleep = Never</b> ထားပါ။</li>
+          <li><b>အသံ</b> — gift animation အသံတွေ LIVE ထဲ ပါချင်ရင် OBS မှာ browser/window audio ကို ဖွင့်ထားပြီး အရင် test gift နဲ့ စမ်းကြည့်ပါ။</li>
+        </ol>
+        <div class="warn"><b>ရိုးရိုးသားသား သတိပေးချက်:</b> TikTok က လူမရှိဘဲ လုံးဝ ပစ်ထားတဲ့ LIVE တွေကို flag လုပ်တာ၊ reach လျှော့တာ၊ LIVE ကို ပိတ်ပစ်တာမျိုး လုပ်နိုင်တယ်။ ဒါကြောင့် <b>တစ်ခါတလေ ကိုယ်တိုင် ဝင်ကြည့်ပြီး chat ကို ပြန်ဖြေတာ၊ အသံနဲ့ နှုတ်ဆက်တာမျိုး လုပ်ပေးပါ</b>။</div>
+      </details>
+    </section>
+  </aside>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   Interactive LIVE v2 — goal / battle / leaderboard / wheel /
+   combo / vehicles / tap race / chat commands.
+   Test Mode and TikFinity both call enqueue(event).
+   event = {type:'gift'|'like'|'follow'|'chat'|'join',
+            name, avatarUrl?, color?, giftName?, coins?, count?, text?}
+   ============================================================ */
+var stage=document.getElementById('stage'),
+    mascot=document.getElementById('mascot'),
+    vehicle=document.getElementById('vehicle'),
+    fx=document.getElementById('fx'),
+    bubble=document.getElementById('bubble'),
+    banner=document.getElementById('banner'),
+    toast=document.getElementById('toast');
+
+function fitStage(){ stage.style.setProperty('--u',(stage.clientWidth/100)+'px'); }
+new ResizeObserver(fitStage).observe(stage); fitStage();
+
+/* floating particles */
+(function(){ var p=document.getElementById('particles');
+  for(var i=0;i<34;i++){ var d=document.createElement('i');
+    var sz=2+Math.random()*4; d.style.width=sz+'px'; d.style.height=sz+'px';
+    d.style.left=(Math.random()*100)+'%'; d.style.top=(55+Math.random()*45)+'%';
+    d.style.animationDuration=(5+Math.random()*7)+'s';
+    d.style.animationDelay=(-Math.random()*8)+'s'; p.appendChild(d); } })();
+
+/* ---------- fake viewers ---------- */
+var VIEWERS=[
+  {name:'Aung Khant',color:'#fe2c55'},{name:'May Thazin',color:'#8b5cf6'},
+  {name:'Ko Phyo',color:'#0090ff'},{name:'Nilar Win',color:'#00b894'},
+  {name:'Thiri',color:'#ff7a59'},{name:'Zaw Min',color:'#e84393'},
+  {name:'Ei Mon',color:'#f59e0b'},{name:'Htet Aung',color:'#00c2a8'},
+  {name:'Su Myat',color:'#6c5ce7'},{name:'Min Thant',color:'#0984e3'},
+  {name:'Pyae Sone',color:'#d63031'},{name:'Khin Lay',color:'#e17055'}];
+var CHATS=['မင်္ဂလာပါ! 👋','အရမ်းချစ်စရာကောင်းတယ် 😍','Timeline Tales ကို အားပေးနေပါတယ်!',
+  'စေတီလေး ကပြပါဦး 💃','Rose ပို့လိုက်ပြီနော် 🌹','LIVE က ပျော်စရာကြီး!',
+  'နောက်အပိုင်း ဘယ်တော့လာမှာလဲ?','အားပေးနေတယ် ဆက်ကြိုးစားပါ 💪','!dance','!car','!wave'];
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function fakeViewer(){ return pick(VIEWERS); }
+function mmNum(n){ return String(n).replace(/[0-9]/g,function(d){ return '၀၁၂၃၄၅၆၇၈၉'[+d]; }); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+
+/* ---------- sound ---------- */
+var audioCtx=null, muted=false;
+function ensureAudio(){
+  if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+}
+document.addEventListener('pointerdown',ensureAudio,{passive:true});
+function tone(freq,delay,dur,type,vol){
+  if(muted||!audioCtx) return;
+  var t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.16,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur+0.05);
+}
+function sweep(f1,f2,delay,dur,type,vol){
+  if(muted||!audioCtx) return;
+  var t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||'sawtooth'; o.frequency.setValueAtTime(f1,t);
+  o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur+0.05);
+}
+function playSound(kind){
+  ensureAudio(); if(!audioCtx||muted) return;
+  if(kind==='rose'){ tone(392,0,.16,'triangle',.2); tone(523,.14,.16,'triangle',.2); tone(659,.28,.3,'triangle',.2); }
+  else if(kind==='engine'){ sweep(70,320,0,.7,'sawtooth',.10); sweep(90,420,.5,.8,'sawtooth',.09); tone(660,1.3,.25,'triangle',.15); }
+  else if(kind==='plane'){ sweep(200,900,0,1.2,'sine',.10); tone(880,1.1,.4,'sine',.12); tone(1175,1.4,.5,'sine',.12); }
+  else if(kind==='small'){ [523,659,784,659].forEach(function(f,i){ tone(f,i*.13,.18,'triangle',.16); }); }
+  else if(kind==='big'){ [392,523,659,784,1047,784,1047,1319].forEach(function(f,i){ tone(f,i*.13,.26,'triangle',.2); }); }
+  else if(kind==='fanfare'){ [523,659,784,1047].forEach(function(f,i){ tone(f,i*.11,.3,'square',.07); }); tone(1319,.5,.6,'triangle',.2); tone(1568,.65,.7,'triangle',.18); }
+  else if(kind==='ding'){ tone(1568,0,.18,'sine',.16); tone(2093,.08,.25,'sine',.13); }
+  else if(kind==='like'){ tone(880,0,.12,'sine',.13); tone(1175,.07,.16,'sine',.11); }
+  else if(kind==='boom'){ sweep(600,120,0,.4,'sine',.2); [784,988,1175,1568].forEach(function(f,i){ tone(f,i*.09,.2,'triangle',.16); }); }
+  else if(kind==='follow'){ tone(659,0,.2,'sine',.16); tone(988,.16,.34,'sine',.16); }
+  else if(kind==='chat'){ tone(740,0,.1,'sine',.1); }
+  else if(kind==='join'){ tone(587,0,.14,'sine',.12); tone(880,.12,.2,'sine',.12); }
+  else if(kind==='wheel'){ for(var i=0;i<14;i++) tone(1200,i*.28,.06,'square',.05); }
+}
+var partyMusicTimer=null;
+function startPartyMusic(){
+  stopPartyMusic(); if(muted) return;
+  var notes=[523,659,784,659,587,659,784,988];
+  var i=0;
+  partyMusicTimer=setInterval(function(){ tone(notes[i%notes.length],0,.22,'triangle',.14); tone(notes[i%notes.length]/2,0,.22,'sine',.08); i++; },240);
+}
+function stopPartyMusic(){ if(partyMusicTimer){ clearInterval(partyMusicTimer); partyMusicTimer=null; } }
+
+/* ---------- fx helpers ---------- */
+function stageSize(){ return {w:stage.clientWidth,h:stage.clientHeight}; }
+function burstHearts(n,cxPct,cyPct){
+  var s=stageSize();
+  for(var i=0;i<n;i++){
+    var h=document.createElement('div'); h.className='heart'; h.textContent='♥';
+    h.style.fontSize=(14+Math.random()*24)+'px';
+    h.style.left=(cxPct/100*s.w)+'px'; h.style.top=(cyPct/100*s.h)+'px';
+    if(Math.random()<.35) h.style.color='#ff8fab';
+    fx.appendChild(h);
+    var dx=(Math.random()-.5)*s.w*.6, dy=-(60+Math.random()*s.h*.32);
+    var a=h.animate([
+      {transform:'translate(-50%,-50%) scale(.4)',opacity:0},
+      {transform:'translate(calc(-50% + '+(dx*.5)+'px), calc(-50% + '+(dy*.55)+'px)) scale(1.15)',opacity:1,offset:.35},
+      {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px)) rotate('+(Math.random()*70-35)+'deg) scale(.9)',opacity:0}
+    ],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'});
+    a.onfinish=(function(el){return function(){el.remove();};})(h);
+  }
+}
+function confetti(n,rain){
+  var s=stageSize(), colors=['#ffd166','#fe2c55','#00e5ff','#2ee66b','#ff8fab','#ffffff','#8b5cf6'];
+  for(var i=0;i<n;i++){
+    var c=document.createElement('div'); c.className='confetti';
+    c.style.background=pick(colors);
+    if(rain){ c.style.left=(Math.random()*s.w)+'px'; c.style.top='-16px'; }
+    else{ c.style.left=(s.w/2)+'px'; c.style.top=(s.h*.42)+'px'; }
+    if(Math.random()<.4) c.style.borderRadius='50%';
+    fx.appendChild(c);
+    var dx=(Math.random()-.5)*s.w*(rain?.25:1.05), up=rain?0:-(s.h*(.18+Math.random()*.3)), down=s.h*(.3+Math.random()*.5);
+    var rot=Math.random()*720-360;
+    var a=c.animate([
+      {transform:'translate(-50%,-50%) rotate(0deg)',opacity:1},
+      {transform:'translate(calc(-50% + '+(dx*.7)+'px), calc(-50% + '+up+'px)) rotate('+(rot*.6)+'deg)',opacity:1,offset:.42},
+      {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+(up+down)+'px)) rotate('+rot+'deg)',opacity:0}
+    ],{duration:1700+Math.random()*1100,easing:'cubic-bezier(.15,.6,.4,1)'});
+    a.onfinish=(function(el){return function(){el.remove();};})(c);
+  }
+}
+function roseRain(n){
+  var s=stageSize();
+  for(var i=0;i<n;i++){
+    var r=document.createElement('div'); r.className='rosefall'; r.textContent='🌹';
+    r.style.left=(Math.random()*s.w)+'px'; r.style.top='-30px';
+    r.style.fontSize=(16+Math.random()*18)+'px';
+    fx.appendChild(r);
+    var dx=(Math.random()-.5)*60;
+    var a=r.animate([
+      {transform:'translateY(0) rotate(0deg)',opacity:1},
+      {transform:'translate('+dx+'px,'+(s.h*.75)+'px) rotate('+(Math.random()*260-130)+'deg)',opacity:.9}
+    ],{duration:2200+Math.random()*1400,easing:'cubic-bezier(.3,.6,.5,1)'});
+    a.onfinish=(function(el){return function(){el.remove();};})(r);
+  }
+}
+function screenShakeFlash(){
+  stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+  var f=document.getElementById('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+}
+
+/* ---------- avatar / toast / feed / bubble / banner ---------- */
+function fillAvatar(el,ev){
+  el.innerHTML='';
+  if(ev.avatarUrl){
+    var img=document.createElement('img'); img.src=ev.avatarUrl; img.alt='';
+    img.onerror=function(){ el.textContent=(ev.name||'?').charAt(0).toUpperCase(); };
+    el.appendChild(img); el.style.background='#123a6b';
+  }else{
+    el.textContent=(ev.name||'?').charAt(0).toUpperCase();
+    el.style.background=ev.color||'#fe2c55';
+  }
+}
+function showToast(ev,text){
+  fillAvatar(document.getElementById('toastAva'),ev);
+  document.getElementById('toastName').textContent=ev.name;
+  document.getElementById('toastText').textContent=text;
+  toast.classList.add('show');
+}
+function hideToast(){ toast.classList.remove('show'); }
+var bannerTimer=null;
+function showBanner(text,ms){
+  banner.textContent=text; banner.classList.add('show');
+  if(bannerTimer) clearTimeout(bannerTimer);
+  bannerTimer=setTimeout(function(){ banner.classList.remove('show'); },ms||2600);
+}
+function showBubble(name,text,ms){
+  document.getElementById('bubbleName').textContent=name;
+  document.getElementById('bubbleText').textContent=text;
+  bubble.classList.add('show');
+  if(idleBubbleTimer) clearTimeout(idleBubbleTimer);
+  idleBubbleTimer=setTimeout(function(){ bubble.classList.remove('show'); idleBubbleTimer=null; },ms||2600);
+}
+var GIFT_ICONS={'Rose':'🌹','Heart Me':'💗','Galaxy':'🌌','Lion':'🦁','Sports Car':'🏎️','Airplane':'✈️','TikTok':'🎵','GG':'🎮'};
+function addFeed(ev){
+  var feed=document.getElementById('feed');
+  var item=document.createElement('div'); item.className='item';
+  var av=document.createElement('div'); av.className='ava'; fillAvatar(av,ev);
+  if(ev.team) av.style.border='2px solid '+(ev.team==='red'?'#fe2c55':'#00e5ff');
+  var tx=document.createElement('div'); tx.className='txt';
+  var icon=GIFT_ICONS[ev.giftName]||'🎁';
+  tx.textContent=icon+' '+ev.name+(ev.count&&ev.count>1?' x'+ev.count:'');
+  item.appendChild(av); item.appendChild(tx);
+  feed.prepend(item);
+  while(feed.children.length>5) feed.lastChild.remove();
+  setTimeout(function(){ item.classList.add('out'); setTimeout(function(){ item.remove(); },450); },6000);
+}
+
+/* ---------- game state ---------- */
+var likeTotal=0, viewerTotal=0, tapMilestone=100, roomUserSeen=false, hostDisplayName='Thant', lastTotalLikes=0;
+var goal={roses:0,target:50,level:1};
+var battle={red:0,blue:0,round:1,endsAt:Date.now()+60000};
+var teams={};        /* name -> 'red'|'blue' */
+var board={};        /* name -> {coins,color,avatarUrl} */
+var combo={count:0,lastAt:0,timer:null};
+var idleBubbleTimer=null;
+
+function bumpLikes(n){
+  likeTotal+=n;
+  document.getElementById('likeCount').textContent=likeTotal.toLocaleString();
+  document.getElementById('tapLeft').textContent=(tapMilestone-(likeTotal%tapMilestone))%tapMilestone||tapMilestone;
+  if(likeTotal>=tapMilestone){
+    var times=Math.floor(likeTotal/tapMilestone);
+    likeTotal-=times*tapMilestone;
+    document.getElementById('likeCount').textContent=(likeTotal).toLocaleString();
+    enqueue({type:'tapboom',name:'Tap Race',color:'#fe2c55',times:times},2);
+  }
+}
+function renderViewers(){ document.getElementById('viewerCount').textContent=viewerTotal.toLocaleString(); }
+function bumpViewers(n){ if(roomUserSeen) return; /* real count comes from roomUser */ viewerTotal+=n; renderViewers(); }
+function setViewers(n){ roomUserSeen=true; viewerTotal=n; renderViewers(); }
+
+function renderGoal(){
+  var pct=Math.min(100,goal.roses/goal.target*100);
+  document.getElementById('goalFill').style.width=pct+'%';
+  document.getElementById('goalCount').textContent=goal.roses+'/'+goal.target;
+  document.getElementById('goalText').textContent='🎉 Dance Party အတွက် Rose '+mmNum(Math.max(0,goal.target-goal.roses))+' လိုတယ်';
+  document.getElementById('goalBox').classList.toggle('full',pct>=100);
+}
+function addRoses(n){
+  goal.roses+=n;
+  if(goal.roses>=goal.target){
+    goal.roses-=goal.target; goal.level++; goal.target+=25;
+    enqueue({type:'party',name:'Dance Party',color:'#ffd166'},2);
+  }
+  renderGoal();
+}
+function teamOf(ev){
+  if(!teams[ev.name]) teams[ev.name]=Math.random()<.5?'red':'blue';
+  return teams[ev.name];
+}
+function renderBattle(){
+  var total=battle.red+battle.blue;
+  var rp=total?battle.red/total*100:50;
+  document.getElementById('battleRed').style.width=rp+'%';
+  document.getElementById('battleBlue').style.width=(100-rp)+'%';
+  document.getElementById('battleMarker').style.left=rp+'%';
+  document.getElementById('redScore').textContent=battle.red.toLocaleString();
+  document.getElementById('blueScore').textContent=battle.blue.toLocaleString();
+  document.getElementById('battleRound').textContent=battle.round;
+}
+function addBattlePoints(ev,pts){
+  var t=teamOf(ev); ev.team=t;
+  if(t==='red') battle.red+=pts; else battle.blue+=pts;
+  renderBattle();
+}
+function endBattleRound(){
+  var winner=battle.red===battle.blue?'draw':(battle.red>battle.blue?'red':'blue');
+  enqueue({type:'battlewin',name:'Team Battle',color:'#ffd166',winner:winner,red:battle.red,blue:battle.blue},2);
+  battle.red=0; battle.blue=0; battle.round++; battle.endsAt=Date.now()+60000;
+  renderBattle();
+}
+setInterval(function(){
+  var left=Math.max(0,Math.ceil((battle.endsAt-Date.now())/1000));
+  document.getElementById('battleTimer').textContent=left;
+  if(left<=0) endBattleRound();
+},500);
+
+function renderBoard(){
+  var rows=Object.keys(board).map(function(k){ return {name:k,coins:board[k].coins,color:board[k].color,avatarUrl:board[k].avatarUrl}; })
+    .sort(function(a,b){ return b.coins-a.coins; }).slice(0,5);
+  var el=document.getElementById('boardRows');
+  if(!rows.length){ el.innerHTML='<div class="empty">Gift ပို့ရင် ဒီမှာ ပေါ်လာမယ်</div>'; return; }
+  var medals=['🥇','🥈','🥉','4','5'];
+  el.innerHTML=rows.map(function(r,i){
+    return '<div class="row"><div class="rk">'+medals[i]+'</div>'+
+      '<div class="ava" data-ava="'+i+'" style="border-color:'+(teams[r.name]==='red'?'#fe2c55':teams[r.name]==='blue'?'#00e5ff':'transparent')+'"></div>'+
+      '<div class="nm">'+escapeHtml(r.name)+'</div><div class="cn">'+r.coins.toLocaleString()+'</div></div>';
+  }).join('');
+  rows.forEach(function(r,i){ fillAvatar(el.querySelector('[data-ava="'+i+'"]'),r); });
+  var top=rows[0], tc=document.getElementById('topCrown');
+  tc.classList.add('show');
+  fillAvatar(document.getElementById('topCrownAva'),top);
+  document.getElementById('topCrownName').textContent=top.name;
+}
+function addBoardCoins(ev,coins){
+  if(!board[ev.name]) board[ev.name]={coins:0,color:ev.color,avatarUrl:ev.avatarUrl};
+  board[ev.name].coins+=coins;
+  if(ev.avatarUrl) board[ev.name].avatarUrl=ev.avatarUrl;
+  renderBoard();
+}
+function bumpCombo(){
+  var now=Date.now();
+  combo.count=(now-combo.lastAt<4500)?combo.count+1:1;
+  combo.lastAt=now;
+  var el=document.getElementById('combo');
+  if(combo.count>=2){
+    el.textContent='🔥 x'+combo.count;
+    el.classList.add('show'); el.classList.toggle('hot',combo.count>=5);
+    playSound('ding');
+  }
+  if(combo.count===5) enqueue({type:'move',name:'Combo x5',color:'#ffd166',move:'backflip'},true);
+  if(combo.count===10) enqueue({type:'move',name:'Combo x10',color:'#ffd166',move:'tornado'},true);
+  if(combo.timer) clearTimeout(combo.timer);
+  combo.timer=setTimeout(function(){ combo.count=0; el.classList.remove('show','hot'); },4500);
+}
+
+/* ---------- mascot faces & moves ---------- */
+function setFace(face){
+  ['happy','love','excited','dizzy'].forEach(function(f){
+    var g=mascot.querySelector('.face-'+f); if(g) g.classList.toggle('on',f===face);
+  });
+}
+function setMascot(cls,face){
+  mascot.className='mascot'+(cls?' '+cls:'');
+  setFace(face||'happy');
+}
+
+/* ---------- vehicles ---------- */
+var VEHICLES={
+  bicycle:{label:'🚲 စက်ဘီး',sound:'rose',art:'<svg viewBox="0 0 320 170"><circle cx="70" cy="128" r="34" fill="none" stroke="#bfe9ff" stroke-width="7"/><circle cx="252" cy="128" r="34" fill="none" stroke="#bfe9ff" stroke-width="7"/><path d="M70 128 L140 66 L252 128 L168 128 L140 66 M168 128 L186 70" fill="none" stroke="#00e5ff" stroke-width="8" stroke-linejoin="round"/><path d="M126 58 L156 58 M182 62 L204 58" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/><circle cx="160" cy="128" r="11" fill="#ffd166"/></svg>'},
+  car:{label:'🚗 ကား',sound:'engine',art:'<svg viewBox="0 0 320 150"><defs><linearGradient id="carPaint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b8a"/><stop offset=".5" stop-color="#fe2c55"/><stop offset="1" stop-color="#c40e38"/></linearGradient></defs><path d="M58 92 Q66 52 118 44 L196 44 Q244 52 262 92 Z" fill="#0b2c52"/><path d="M70 88 Q78 58 120 52 L150 52 L150 88 Z" fill="#aee6ff" opacity=".9"/><path d="M162 52 L194 52 Q230 58 246 88 L162 88 Z" fill="#aee6ff" opacity=".75"/><path d="M14 108 Q16 88 52 86 L268 86 Q304 88 306 106 Q307 122 288 124 L32 124 Q13 122 14 108 Z" fill="url(#carPaint)"/><rect x="14" y="104" width="292" height="7" rx="3.5" fill="#ffd166"/><circle cx="296" cy="99" r="6" fill="#fff3b0"/><g><circle cx="76" cy="124" r="21" fill="#12212f"/><circle cx="76" cy="124" r="10" fill="#cfd8e3"/></g><g><circle cx="244" cy="124" r="21" fill="#12212f"/><circle cx="244" cy="124" r="10" fill="#cfd8e3"/></g></svg>'},
+  supercar:{label:'🏎️ စူပါကား',sound:'engine',art:'<svg viewBox="0 0 340 150"><defs><linearGradient id="superPaint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#0090ff"/><stop offset="1" stop-color="#0b3f8f"/></linearGradient></defs><path d="M96 84 Q130 44 196 44 Q252 46 282 84 Z" fill="#0b2c52"/><path d="M120 80 Q142 54 188 54 L188 80 Z" fill="#aee6ff" opacity=".95"/><path d="M8 112 Q14 88 70 84 L292 84 Q330 86 332 104 Q333 122 312 124 L28 124 Q8 122 8 112 Z" fill="url(#superPaint)"/><path d="M20 96 L120 92 L60 112 L14 110 Z" fill="#ffd166" opacity=".9"/><path d="M286 84 L322 60 L330 64 L306 88 Z" fill="#ffd166"/><circle cx="322" cy="100" r="6" fill="#fff3b0"/><g><circle cx="84" cy="124" r="22" fill="#0a1626"/><circle cx="84" cy="124" r="11" fill="#ffd166"/></g><g><circle cx="262" cy="124" r="22" fill="#0a1626"/><circle cx="262" cy="124" r="11" fill="#ffd166"/></g></svg>'},
+  airplane:{label:'✈️ လေယာဉ်',sound:'plane',art:'<svg viewBox="0 0 360 170"><path d="M20 96 Q60 76 150 74 L300 74 Q338 76 344 92 Q338 108 298 110 L140 110 Q56 110 20 96Z" fill="#eaf6ff"/><path d="M20 96 Q44 66 84 62 L96 76 L40 100Z" fill="#0090ff"/><path d="M150 106 L110 148 L142 148 L196 108Z" fill="#00b4ff"/><path d="M170 76 L140 44 L166 42 L206 74Z" fill="#7dd3fc"/><g fill="#0b2c52"><circle cx="120" cy="92" r="5"/><circle cx="142" cy="92" r="5"/><circle cx="164" cy="92" r="5"/><circle cx="186" cy="92" r="5"/><circle cx="208" cy="92" r="5"/><circle cx="230" cy="92" r="5"/></g><path d="M292 78 Q318 80 330 90 Q318 100 292 102Z" fill="#aee6ff"/><circle cx="150" cy="124" r="10" fill="#0a1626"/><circle cx="286" cy="120" r="9" fill="#0a1626"/></svg>'}
+};
+function vehicleFor(ev){
+  var coins=ev.coins||0, count=ev.count||1;
+  if(coins>=100) return 'airplane';
+  if(coins>=20) return 'supercar';
+  if((ev.giftName||'').toLowerCase().indexOf('rose')>-1) return count>=5?'car':'bicycle';
+  return null;
+}
+function rideAction(ev,kind){
+  var v=VEHICLES[kind];
+  playSound(v.sound);
+  document.getElementById('vehicleArt').innerHTML=v.art;
+  document.getElementById('vehicleLabel').textContent=v.label;
+  fillAvatar(document.getElementById('vehicleAva'),ev);
+  document.getElementById('vehicleName').textContent=ev.name;
+  document.getElementById('vehicleFlame').style.display=(kind==='supercar')?'block':'none';
+  var bn=document.getElementById('vehicleBanner');
+  if(kind==='airplane'){ bn.style.display='block'; bn.textContent='🎉 '+ev.name+' 🎉'; }
+  else bn.style.display='none';
+  showToast(ev,(ev.giftName||'Gift')+' ပို့လိုက်တယ်! '+v.label+' စီးသွားပြီ!');
+  setMascot('wave','love');
+  vehicle.classList.remove('ride','fly'); void vehicle.offsetWidth;
+  vehicle.classList.add(kind==='airplane'?'fly':'ride');
+  var hearts=setInterval(function(){ burstHearts(3,30+Math.random()*45,kind==='airplane'?40:74); },420);
+  return wait(kind==='airplane'?4200:3600).then(function(){
+    clearInterval(hearts); vehicle.classList.remove('ride','fly'); setMascot(''); hideToast();
+  });
+}
+
+/* ---------- lucky wheel ---------- */
+var WHEEL_PRIZES=[
+  {icon:'🎤',name:'Shoutout',text:'နာမည်အော်ပေးမယ်!'},
+  {icon:'💃',name:'Dance',text:'ကပြမယ်!'},
+  {icon:'🚗',name:'ကားစီးမယ်',text:'ကားစီးရမယ်!'},
+  {icon:'🎊',name:'Confetti',text:'Confetti တွေ ပွင့်မယ်!'},
+  {icon:'👑',name:'ကံထူးရှင်',text:'ကံထူးရှင် ဖြစ်သွားပြီ!'},
+  {icon:'🌹',name:'Rose Rain',text:'နှင်းဆီမိုး ရွာမယ်!'}];
+(function buildWheelSegs(){
+  var disc=document.getElementById('wheelDisc');
+  WHEEL_PRIZES.forEach(function(p,i){
+    var s=document.createElement('div'); s.className='seg'; s.textContent=p.icon;
+    var ang=(i*60+30)*Math.PI/180, r=38;
+    s.style.transform='translate(-50%,-50%) translate('+(Math.cos(ang)*r)+'cqw,'+(Math.sin(ang)*r)+'cqw)';
+    s.style.left='50%'; s.style.top='50%';
+    s.style.transform='translate(-50%,-50%) rotate('+(i*60+30)+'deg) translateY(calc(var(--u)*-22)) rotate('+(-(i*60+30))+'deg)';
+    disc.appendChild(s);
+  });
+})();
+function wheelAction(ev){
+  var wrap=document.getElementById('wheelWrap'), disc=document.getElementById('wheelDisc'),
+      res=document.getElementById('wheelResult');
+  wrap.classList.add('show'); res.textContent=ev.name+' အတွက် လှည့်နေတယ်…';
+  playSound('wheel');
+  var idx=Math.floor(Math.random()*WHEEL_PRIZES.length);
+  var target=360*5+(360-(idx*60+30));
+  disc.style.transform='rotate('+target+'deg)';
+  return wait(4400).then(function(){
+    var p=WHEEL_PRIZES[idx];
+    res.textContent=p.icon+' '+p.name+' — '+ev.name+' '+p.text;
+    playSound('fanfare'); confetti(90);
+    return wait(1800).then(function(){
+      wrap.classList.remove('show');
+      disc.style.transition='none'; disc.style.transform='rotate(0deg)';
+      void disc.offsetWidth; disc.style.transition='';
+      if(p.name==='Dance') return danceAction(ev,false);
+      if(p.name==='ကားစီးမယ်') return rideAction(ev,'car');
+      if(p.name==='Confetti'){ confetti(140); screenShakeFlash(); return wait(1200); }
+      if(p.name==='Rose Rain'){ roseRain(26); return wait(1600); }
+      if(p.name==='ကံထူးရှင်'){ showBanner('👑 ကံထူးရှင်: '+ev.name+'!',3000); confetti(110); return wait(2400); }
+      showBanner('🎤 '+ev.name+' ကို အားပေးကြပါဦး!',3000); setMascot('wave','excited');
+      return wait(2400).then(function(){ setMascot(''); });
+    });
+  });
+}
+
+/* ---------- core actions ---------- */
+function danceAction(ev,big){
+  playSound(big?'big':'small');
+  showToast(ev,(ev.giftName||'Gift')+' ပို့လိုက်တယ် '+(big?'🎉 အကြီးစား!':'💗 ကပြမယ်!'));
+  if(big){ screenShakeFlash(); setMascot('bigdance','excited'); confetti(110); burstHearts(16,50,46);
+    setTimeout(function(){ confetti(70); },900);
+    setTimeout(function(){ setMascot('grow','excited'); },2600);
+    return wait(4300).then(function(){ setMascot(''); hideToast(); });
+  }
+  setMascot('dance','happy'); burstHearts(10,50,52);
+  return wait(2700).then(function(){ setMascot(''); hideToast(); });
+}
+function partyAction(){
+  playSound('fanfare'); startPartyMusic();
+  stage.classList.add('party'); screenShakeFlash();
+  setMascot('party','excited');
+  showBanner('🎉 DANCE PARTY! 🎉',4000);
+  confetti(130);
+  var rain=setInterval(function(){ confetti(36,true); burstHearts(6,50,50); },1100);
+  var shake=setInterval(function(){ screenShakeFlash(); },3800);
+  return wait(15000).then(function(){
+    clearInterval(rain); clearInterval(shake); stopPartyMusic();
+    stage.classList.remove('party'); setMascot('dizzy','dizzy');
+    return wait(1400).then(function(){ setMascot(''); });
+  });
+}
+var ACTIONS={
+  gift:function(ev){
+    var coins=ev.coins||1;
+    var kind=vehicleFor(ev);
+    var main;
+    if(kind) main=rideAction(ev,kind);
+    else main=danceAction(ev,coins>=500);
+    if(coins>=100) return main.then(function(){ return wheelAction(ev); });
+    return main;
+  },
+  like:function(ev){
+    playSound('like'); bumpLikes(ev.count||1);
+    setMascot('jump','love'); burstHearts(9,50,55);
+    return wait(750).then(function(){ setMascot(''); });
+  },
+  tapboom:function(ev){
+    playSound('boom'); screenShakeFlash();
+    showBanner('💥 Tap '+mmNum(tapMilestone)+' ပြည့်ပြီ! အသည်း ပေါက်ကွဲပြီ!',2600);
+    burstHearts(34,50,50); confetti(60);
+    setMascot('jump','excited');
+    return wait(900).then(function(){ burstHearts(24,50,45); setMascot('jump','love'); return wait(900); })
+      .then(function(){ setMascot(''); });
+  },
+  follow:function(ev){
+    playSound('follow'); bumpViewers(1); addFeed({name:ev.name,color:ev.color,avatarUrl:ev.avatarUrl,giftName:'Follow'});
+    showToast(ev,'Follow လုပ်လိုက်တယ် ➕');
+    showBanner('🙏 ကျေးဇူးတင်ပါတယ် '+ev.name+'!',2600);
+    setMascot('bow','happy'); burstHearts(12,50,40);
+    return wait(2600).then(function(){ setMascot(''); hideToast(); });
+  },
+  join:function(ev){
+    playSound('join'); bumpViewers(1);
+    showToast(ev,'ဝင်လာပါပြီ 👋');
+    setMascot('wave','happy');
+    return wait(1500).then(function(){ setMascot(''); hideToast(); });
+  },
+  chat:function(ev){
+    var text=(ev.text||'').trim();
+    var cmd=text.toLowerCase();
+    if(cmd.indexOf('!red')===0||cmd.indexOf('!အနီ')===0||cmd.indexOf('!blue')===0||cmd.indexOf('!အပြာ')===0){
+      var pick=(cmd.indexOf('!red')===0||cmd.indexOf('!အနီ')===0)?'red':'blue';
+      var was=teams[ev.name]; teams[ev.name]=pick; ev.team=pick;
+      playSound('join'); setMascot('wave','happy');
+      showToast(ev,(pick==='red'?'🔴 အနီအသင်း':'🔵 အပြာအသင်း')+(was&&was!==pick?' ပြောင်းသွားပြီ!':' ဝင်သွားပြီ!'));
+      showBubble(ev.name,(pick==='red'?'!red 🔴':'!blue 🔵'),2000);
+      renderBoard();
+      return wait(2000).then(function(){ setMascot(''); hideToast(); });
+    }
+    if(cmd.indexOf('!dance')===0){ showBubble(ev.name,'!dance 💃',2000); return danceAction({name:ev.name,color:ev.color,avatarUrl:ev.avatarUrl,giftName:'!dance'},false); }
+    if(cmd.indexOf('!car')===0){ showBubble(ev.name,'!car 🚗',2000); return rideAction(ev,'car'); }
+    if(cmd.indexOf('!wave')===0){ playSound('chat'); showBubble(ev.name,'!wave 👋',2200); setMascot('wave','happy');
+      return wait(2200).then(function(){ setMascot(''); }); }
+    playSound('chat'); showBubble(ev.name,text||'မင်္ဂလာပါ!',2400);
+    return wait(2400);
+  },
+  move:function(ev){
+    playSound('fanfare');
+    showBanner('🔥 '+ev.name+'! '+(ev.move==='backflip'?'Backflip!':'Tornado Spin!'),1800);
+    setMascot(ev.move,'excited'); burstHearts(14,50,50);
+    return wait(ev.move==='backflip'?1100:1300).then(function(){ setMascot('dizzy','dizzy'); return wait(900); })
+      .then(function(){ setMascot(''); });
+  },
+  party:function(){ return partyAction(); },
+  battlewin:function(ev){
+    playSound('fanfare'); confetti(100); screenShakeFlash();
+    var label=ev.winner==='draw'?'🤝 သရေကျတယ်!':(ev.winner==='red'?'🔴 အနီအသင်း အနိုင်ရတယ်! 🏆':'🔵 အပြာအသင်း အနိုင်ရတယ်! 🏆');
+    showBanner(label,3400);
+    setMascot('bigdance','excited');
+    return wait(3200).then(function(){ setMascot(''); });
+  }
+};
+
+/* ---------- queue ---------- */
+var queue=[], processing=false;
+var LABELS={gift:'🎁 Gift',like:'♥ Like',follow:'➕ Follow',chat:'💬 Chat',join:'👋 Join',party:'🎉 Party',battlewin:'🏆 Battle',tapboom:'💥 Tap',move:'🔥 Combo'};
+function renderQueue(){
+  var el=document.getElementById('queueList');
+  if(!queue.length){ el.textContent=processing?'ပြနေတယ်…':'ဘာမှ မရှိသေးဘူး'; return; }
+  el.innerHTML=queue.map(function(e){
+    return '<span class="queue-chip">'+(LABELS[e.type]||e.type)+' · '+escapeHtml(e.name)+'</span>';
+  }).join(' ');
+}
+function applyGiftState(ev){
+  /* leaderboard / battle / goal / combo update the moment a gift lands,
+     even while its animation is still queued */
+  if(ev._applied) return; ev._applied=true;
+  var coins=ev.coins||1, count=ev.count||1;
+  ev.team=teamOf(ev);
+  addFeed(ev); addBoardCoins(ev,coins*count); addBattlePoints(ev,coins*count); bumpCombo();
+  if((ev.giftName||'').toLowerCase().indexOf('rose')>-1) addRoses(count);
+}
+function enqueue(ev,priority){
+  noteActivity();
+  if(ev.type==='gift') applyGiftState(ev);
+  if(ev.type==='like' && queue.length && queue[queue.length-1].type==='like'){
+    queue[queue.length-1].count=(queue[queue.length-1].count||1)+(ev.count||1); renderQueue(); return;
+  }
+  /* priority levels: 2 = party/battle/tap (jump to front), 1 = combo moves, 0 = normal */
+  var prio=(priority===true)?1:(priority||0);
+  ev._prio=prio;
+  /* overflow: drop the oldest chat/like/join first — gift & follow animations are never dropped */
+  while(queue.length>26){
+    var drop=-1;
+    for(var k=0;k<queue.length;k++){ var t=queue[k].type; if(t==='chat'||t==='like'||t==='join'){ drop=k; break; } }
+    if(drop<0) break;
+    queue.splice(drop,1);
+  }
+  if(prio){
+    var idx=0;
+    while(idx<queue.length && (queue[idx]._prio||0)>=prio) idx++;
+    queue.splice(idx,0,ev);
+  } else queue.push(ev);
+  renderQueue(); processQueue();
+}
+function processQueue(){
+  if(processing||!queue.length) return;
+  processing=true; renderQueue();
+  var ev=queue.shift(); renderQueue();
+  var action=ACTIONS[ev.type]||ACTIONS.chat;
+  Promise.resolve().then(function(){ return action(ev); })
+    .catch(function(){ setMascot(''); hideToast(); stage.classList.remove('party'); stopPartyMusic(); })
+    .then(function(){ processing=false; noteActivity(); renderQueue(); processQueue(); });
+}
+
+/* ---------- idle loop ---------- */
+var lastActivityAt=Date.now(), nextIdleDue=Date.now()+22000, idleBusy=false, lastIdleKind='';
+var IDLE_PROMPTS=[
+  'Rose လေးပေးရင် စက်ဘီး စီးပြမယ်နော် 🌹',
+  'Rose ၅ ပွင့်ဆို ကား စီးရမယ်နော် 🚗',
+  'Dance Party goal ပြည့်အောင် Rose လေးတွေ ကူပေးပါဦး 🎉',
+  'အနီ vs အပြာ — ဘယ်အသင်း နိုင်မလဲ? 🔴🔵',
+  'Tap ၁၀၀ ပြည့်ရင် အသည်း ပေါက်ကွဲမယ် ♥💥',
+  'Chat မှာ !dance လို့ ရိုက်ကြည့်ပါလား 💃',
+  'အသင်းရွေးဖို့ !red ဒါမှမဟုတ် !blue လို့ ရိုက်နော် 🔴🔵',
+  '100 coins အထက် gift ဆို Lucky Wheel လှည့်ရမယ် 🎡',
+  'Top Gifter ဖြစ်ရင် ရွှေသရဖူ ရမယ်နော် 👑',
+  'မင်္ဂလာပါ! chat မှာ နှုတ်ဆက်ခဲ့ပါဦး 👋'];
+function noteActivity(){
+  lastActivityAt=Date.now();
+  nextIdleDue=Date.now()+20000+Math.random()*10000;
+}
+function runIdleAction(){
+  var kinds=['wave','hop','prompt','dance','prompt'];
+  var kind=pick(kinds);
+  if(kind===lastIdleKind&&kind!=='prompt') kind='prompt';
+  lastIdleKind=kind; idleBusy=true;
+  var done=function(ms){ setTimeout(function(){ if(!processing&&!queue.length) setMascot(''); idleBusy=false; },ms); };
+  if(kind==='wave'){ setMascot('wave','happy'); done(1900); }
+  else if(kind==='hop'){ setMascot('jump','love'); burstHearts(5,50,55); done(1500); }
+  else if(kind==='dance'){ setMascot('dance','happy'); burstHearts(7,50,52); done(1700); }
+  else{ setMascot('wave','happy'); showBubble('Timeline Tales',pick(IDLE_PROMPTS),3600); done(3700); }
+}
+var idleStatusEl=document.getElementById('idleStatus');
+setInterval(function(){
+  var now=Date.now();
+  if(!processing&&!queue.length&&!idleBusy&&now>=nextIdleDue){
+    runIdleAction(); nextIdleDue=now+18000+Math.random()*10000;
+  }
+  if(idleStatusEl){
+    var span=idleStatusEl.querySelector('span');
+    if(processing||queue.length){ idleStatusEl.className='status on'; span.textContent='Idle loop: animation ပြနေတယ် — ပြီးရင် တိတ်ဆိတ်ချိန်ကို ပြန်ရေတွက်မယ်'; }
+    else if(idleBusy){ idleStatusEl.className='status on'; span.textContent='Idle loop: စေတီလေး သူ့ဘာသာ လှုပ်ရှားပြနေတယ် ✨'; }
+    else{ var secs=Math.max(0,Math.ceil((nextIdleDue-now)/1000)); idleStatusEl.className='status wait';
+      span.textContent='Idle loop: gift မလာရင် နောက် '+secs+' စက္ကန့်မှာ စေတီလေး လှုပ်ရှားပြမယ်'; }
+  }
+},1000);
+
+/* ---------- test panel ---------- */
+function customViewer(){
+  var n=document.getElementById('customName').value.trim();
+  return n?{name:n,color:'#0090ff'}:fakeViewer();
+}
+var cmdCycle=0, CMDS=['!red','!blue','!dance','!car','!wave'];
+function testEvent(kind){
+  ensureAudio();
+  var v=customViewer();
+  if(kind==='rose1') enqueue({type:'gift',name:v.name,color:v.color,giftName:'Rose',coins:1,count:1});
+  else if(kind==='rose5') enqueue({type:'gift',name:v.name,color:v.color,giftName:'Rose',coins:1,count:5});
+  else if(kind==='super') enqueue({type:'gift',name:v.name,color:v.color,giftName:'Sports Car',coins:50,count:1});
+  else if(kind==='plane') enqueue({type:'gift',name:v.name,color:v.color,giftName:'Airplane',coins:500,count:1});
+  else if(kind==='small') enqueue({type:'gift',name:v.name,color:v.color,giftName:'Heart Me',coins:5,count:1});
+  else if(kind==='big') enqueue({type:'gift',name:v.name,color:v.color,giftName:'Galaxy',coins:1000,count:1});
+  else if(kind==='like100') enqueue({type:'like',name:v.name,color:v.color,count:100});
+  else if(kind==='like') enqueue({type:'like',name:v.name,color:v.color,count:1});
+  else if(kind==='join') enqueue({type:'join',name:v.name,color:v.color});
+  else if(kind==='follow') enqueue({type:'follow',name:v.name,color:v.color});
+  else if(kind==='chat') enqueue({type:'chat',name:v.name,color:v.color,text:pick(CHATS)});
+  else if(kind==='cmd') enqueue({type:'chat',name:v.name,color:v.color,text:CMDS[cmdCycle++%CMDS.length]});
+  else if(kind==='party') enqueue({type:'party',name:'Dance Party',color:'#ffd166'},2);
+}
+document.querySelectorAll('[data-test]').forEach(function(b){
+  b.addEventListener('click',function(){ testEvent(b.getAttribute('data-test')); });
+});
+document.getElementById('sendChat').addEventListener('click',function(){
+  ensureAudio();
+  var v=customViewer();
+  var text=document.getElementById('customChat').value.trim();
+  enqueue({type:'chat',name:v.name,color:v.color,text:text||pick(CHATS)});
+  document.getElementById('customChat').value='';
+});
+
+/* auto demo: hands-free simulated audience */
+var autoDemoOn=false, autoDemoTimer=null;
+function autoDemoTick(){
+  if(!autoDemoOn) return;
+  var v=fakeViewer(), r=Math.random();
+  if(r<.30) enqueue({type:'gift',name:v.name,color:v.color,giftName:'Rose',coins:1,count:Math.random()<.3?5:1});
+  else if(r<.45) enqueue({type:'like',name:v.name,color:v.color,count:1+Math.floor(Math.random()*24)});
+  else if(r<.58) enqueue({type:'chat',name:v.name,color:v.color,text:pick(CHATS)});
+  else if(r<.68) enqueue({type:'join',name:v.name,color:v.color});
+  else if(r<.78) enqueue({type:'gift',name:v.name,color:v.color,giftName:'Heart Me',coins:5,count:1});
+  else if(r<.86) enqueue({type:'follow',name:v.name,color:v.color});
+  else if(r<.94) enqueue({type:'gift',name:v.name,color:v.color,giftName:'Sports Car',coins:50,count:1});
+  else enqueue({type:'gift',name:v.name,color:v.color,giftName:'Galaxy',coins:1000,count:1});
+  autoDemoTimer=setTimeout(autoDemoTick,2200+Math.random()*2800);
+}
+var autoDemoBtn=document.getElementById('autoDemoBtn');
+function setAutoDemo(on){
+  autoDemoOn=on;
+  autoDemoBtn.classList.toggle('on',on);
+  autoDemoBtn.querySelector('b').textContent=on?'Auto Demo: ဖွင့်ထား':'Auto Demo';
+  var badge=document.getElementById('demoBadge'); if(badge) badge.hidden=!on;
+  if(on) autoDemoTick(); else if(autoDemoTimer){ clearTimeout(autoDemoTimer); autoDemoTimer=null; }
+}
+autoDemoBtn.addEventListener('click',function(){
+  ensureAudio();
+  if(!autoDemoOn && (wantConnected||socket)){
+    setStatus('err','Real LIVE ချိတ်ထားချိန်မှာ Auto Demo မဖွင့်ရဘူး — viewer အတုတွေ တကယ့် LIVE ထဲ ဝင်သွားမယ်။ အရင် ဖြုတ်ပါ','TikFinity');
+    return;
+  }
+  setAutoDemo(!autoDemoOn);
+});
+
+/* ---------- controls ---------- */
+var soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',function(){
+  muted=!muted; if(muted) stopPartyMusic();
+  soundBtn.textContent=muted?'🔇 အသံ: ပိတ်ထား':'🔊 အသံ: ဖွင့်ထား';
+});
+var stageOnlyBtn=document.getElementById('stageOnlyBtn');
+stageOnlyBtn.addEventListener('click',function(){
+  document.body.classList.toggle('stage-only');
+  setTimeout(fitStage,60);
+});
+var wakeLock=null, allDayOn=false;
+function setWakeStatus(cls,msg){
+  var el=document.getElementById('wakeStatus');
+  el.className='status'+(cls?' '+cls:''); el.querySelector('span').textContent=msg;
+}
+function requestWakeLock(){
+  if(!('wakeLock' in navigator)){ setWakeStatus('wait','Wake lock: ဒီ browser က မထောက်ပံ့ဘူး — OS Sleep setting ကို Never ထားပါ'); return; }
+  navigator.wakeLock.request('screen').then(function(lock){
+    wakeLock=lock; setWakeStatus('on','Wake lock: ရပြီ — screen မအိပ်တော့ဘူး');
+    lock.addEventListener('release',function(){
+      wakeLock=null;
+      if(allDayOn) setWakeStatus('wait','Wake lock: လွတ်သွားတယ် — page ကို ပြန်မြင်ရရင် အလိုအလျောက် ပြန်တောင်းမယ်');
+    });
+  }).catch(function(){ setWakeStatus('wait','Wake lock: မရသေးဘူး — OS Sleep setting ကို Never ထားပါ'); });
+}
+function releaseWakeLock(){ if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock=null; } }
+var allDayBtn=document.getElementById('allDayBtn');
+function setAllDay(on){
+  allDayOn=on;
+  document.body.classList.toggle('allday',on);
+  allDayBtn.textContent=on?'🌙 တစ်နေကုန် mode: ဖွင့်ထား (Esc နဲ့ ထွက်)':'🌙 တစ်နေကုန် mode: ပိတ်ထား';
+  if(on){ requestWakeLock(); nextIdleDue=Math.min(nextIdleDue,Date.now()+20000); }
+  else{ releaseWakeLock(); setWakeStatus('','Wake lock: တစ်နေကုန် mode ဖွင့်မှ screen မအိပ်အောင် ကြိုးစားမယ်'); }
+  setTimeout(fitStage,60);
+}
+allDayBtn.addEventListener('click',function(){ setAllDay(!allDayOn); });
+stage.addEventListener('dblclick',function(){ if(allDayOn) setAllDay(false); });
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState!=='visible') return;
+  if(allDayOn&&!wakeLock) requestWakeLock();
+  if(wantConnected&&!socket&&!reconnectTimer) scheduleReconnect(800);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape') return;
+  if(allDayOn) setAllDay(false);
+  else if(document.body.classList.contains('stage-only')) stageOnlyBtn.click();
+});
+
+/* ============================================================
+   TikFinity real connection (best-effort)
+   Free websocket relay: wss://tikfinity.zerody.one
+   ============================================================ */
+var socket=null, wantConnected=false, connUsername='', reconnectAttempt=0,
+    reconnectTimer=null, reconnectCountdown=null;
+var statusEl=document.getElementById('connStatus');
+var stageConnEl=document.getElementById('stageConn');
+function setStatus(cls,msg,stageText){
+  statusEl.className='status'+(cls?' '+cls:'');
+  statusEl.querySelector('span').textContent=msg;
+  if(stageConnEl){
+    stageConnEl.className='conn-pill'+(cls?' '+cls:'');
+    document.getElementById('stageConnText').textContent=stageText||
+      (cls==='on'?'ချိတ်ပြီ':cls==='wait'?'ချိတ်နေတယ်…':cls==='err'?'ပြန်ချိတ်မယ်…':'TikFinity');
+  }
+}
+function clearReconnect(){
+  if(reconnectTimer){ clearTimeout(reconnectTimer); reconnectTimer=null; }
+  if(reconnectCountdown){ clearInterval(reconnectCountdown); reconnectCountdown=null; }
+}
+function scheduleReconnect(fixedDelay){
+  if(!wantConnected||reconnectTimer) return;
+  var delay=(typeof fixedDelay==='number')?fixedDelay
+    :Math.min(60000,2000*Math.pow(2,reconnectAttempt))+Math.random()*1000;
+  reconnectAttempt++;
+  var remain=Math.ceil(delay/1000);
+  var show=function(){
+    setStatus('err','ချိတ်ဆက်မှု ပြတ်သွားတယ် — '+remain+' စက္ကန့်အတွင်း အလိုအလျောက် ပြန်ချိတ်မယ် (ကြိုးစားမှု '+reconnectAttempt+')','ပြန်ချိတ်မယ် '+remain+'s');
+  };
+  show();
+  reconnectCountdown=setInterval(function(){ remain--; if(remain>0) show(); },1000);
+  reconnectTimer=setTimeout(function(){
+    clearReconnect();
+    if(wantConnected&&connUsername) connectTikFinity(connUsername,true);
+  },delay);
+}
+function viewerFrom(d){
+  return { name:(d&&(d.nickname||d.uniqueId))||'Viewer',
+           avatarUrl:(d&&(d.profilePictureUrl||d.profilePicture))||null,
+           color:pick(VIEWERS).color };
+}
+function connectTikFinity(username,isReconnect){
+  wantConnected=true; connUsername=username;
+  if(!isReconnect) reconnectAttempt=0;
+  clearReconnect();
+  if(typeof io==='undefined'){
+    setStatus('err','Socket library မတက်လာဘူး (အင်တာနက် စစ်ပါ) — အလိုအလျောက် ပြန်ကြိုးစားမယ်','ပြန်ချိတ်မယ်…');
+    scheduleReconnect(); return;
+  }
+  if(socket){ var old=socket; socket=null; try{ old.disconnect(); }catch(e){} }
+  setStatus('wait',(isReconnect?'ပြန်ချိတ်နေတယ်… ':'')+'@'+username+' ကို ချိတ်နေတယ်… LIVE လွှင့်နေမှ ရမယ်နော်','ချိတ်နေတယ်…');
+  var s;
+  try{
+    s=io('wss://tikfinity.zerody.one',{transports:['websocket'],query:{uniqueId:username},reconnection:false,timeout:12000});
+  }catch(e){ scheduleReconnect(); return; }
+  socket=s;
+  document.getElementById('disconnectBtn').hidden=false;
+  s.on('connect',function(){
+    if(socket!==s) return;
+    reconnectAttempt=0; clearReconnect();
+    if(autoDemoOn) setAutoDemo(false); /* fake viewers must never enter a real LIVE */
+    setStatus('on','ချိတ်ပြီးပြီ! @'+username+' LIVE event တွေ စောင့်နေတယ် 🎉','ချိတ်ပြီ');
+    if(!isReconnect) enqueue({type:'chat',name:'System',color:'#0090ff',text:'LIVE ချိတ်ပြီးပြီ! 🎉'});
+  });
+  s.on('roomUser',function(d){
+    if(d&&typeof d.viewerCount==='number') setViewers(d.viewerCount);
+  });
+  s.on('disconnect',function(reason){
+    if(socket!==s) return; socket=null;
+    if(wantConnected&&reason!=='io client disconnect') scheduleReconnect();
+  });
+  s.on('connect_error',function(){
+    if(socket!==s) return; socket=null;
+    try{ s.disconnect(); }catch(e){}
+    if(wantConnected) scheduleReconnect();
+  });
+  s.on('streamEnd',function(){
+    if(socket!==s) return;
+    wantConnected=false; clearReconnect();
+    setStatus('err','LIVE ပြီးသွားပြီ — နောက်တစ်ခါ လွှင့်ရင် ပြန်ချိတ်ပါ','LIVE ပြီးပြီ');
+  });
+  s.on('gift',function(d){
+    if(d&&d.giftType===1&&!d.repeatEnd) return; /* wait for streak end */
+    var v=viewerFrom(d);
+    enqueue({type:'gift',name:v.name,avatarUrl:v.avatarUrl,color:v.color,
+      giftName:(d&&d.giftName)||'Gift',coins:(d&&(d.diamondCount||d.coins))||1,
+      count:(d&&(d.repeatCount||d.count))||1});
+  });
+  s.on('like',function(d){
+    var v=viewerFrom(d), n=(d&&d.likeCount)||1;
+    if(d&&d.totalLikeCount&&d.totalLikeCount>lastTotalLikes){ n=d.totalLikeCount-lastTotalLikes; lastTotalLikes=d.totalLikeCount; }
+    enqueue({type:'like',name:v.name,avatarUrl:v.avatarUrl,color:v.color,count:n});
+  });
+  s.on('follow',function(d){
+    var v=viewerFrom(d);
+    enqueue({type:'follow',name:v.name,avatarUrl:v.avatarUrl,color:v.color});
+  });
+  s.on('chat',function(d){
+    var v=viewerFrom(d);
+    enqueue({type:'chat',name:v.name,avatarUrl:v.avatarUrl,color:v.color,text:(d&&d.comment)||''});
+  });
+  s.on('member',function(d){
+    var v=viewerFrom(d);
+    enqueue({type:'join',name:v.name,avatarUrl:v.avatarUrl,color:v.color});
+  });
+}
+function disconnectTikFinity(silent){
+  wantConnected=false; reconnectAttempt=0; clearReconnect();
+  if(socket){ var old=socket; socket=null; try{ old.disconnect(); }catch(e){} }
+  document.getElementById('disconnectBtn').hidden=true;
+  if(!silent) setStatus('','ဖြုတ်လိုက်ပြီ — auto-reconnect ရပ်ပြီ။ Test Mode နဲ့ စမ်းလို့ရပါတယ်','TikFinity');
+}
+document.getElementById('connectBtn').addEventListener('click',function(){
+  ensureAudio();
+  var u=document.getElementById('ttUser').value.trim().replace(/^@/,'');
+  if(!u){ setStatus('err','Main account TikTok username အရင် ထည့်ပါ (@ မပါ)'); return; }
+  connectTikFinity(u);
+});
+document.getElementById('disconnectBtn').addEventListener('click',function(){ disconnectTikFinity(false); });
+
+/* ---------- host identity (editable, saved on this device) ---------- */
+function applyHost(){
+  var name=document.getElementById('hostNameInput').value.trim()||'Timeline Tales';
+  var handle=document.getElementById('hostHandleInput').value.trim().replace(/^@/,'');
+  document.getElementById('hostName').textContent=name;
+  document.getElementById('hostHandle').textContent=handle?('@'+handle):'@timelinetalesofficialmm';
+  hostDisplayName=name;
+  document.getElementById('aiHost').textContent=name;
+  try{ localStorage.setItem('ttlive-host',JSON.stringify({name:name,handle:handle})); }catch(e){}
+}
+['hostNameInput','hostHandleInput'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',applyHost);
+});
+try{
+  var savedHost=JSON.parse(localStorage.getItem('ttlive-host')||'null');
+  if(savedHost){ document.getElementById('hostNameInput').value=savedHost.name||''; document.getElementById('hostHandleInput').value=savedHost.handle||''; applyHost(); }
+}catch(e){}
+
+/* ---------- host check-in nudge (panel only, every 15 min while hosted) ---------- */
+var lastHostNudge=Date.now();
+setInterval(function(){
+  if(!allDayOn) return;
+  if(Date.now()-lastHostNudge<15*60*1000) return;
+  lastHostNudge=Date.now();
+  var el=document.getElementById('hostStatus');
+  if(el){ el.className='status wait'; el.querySelector('span').textContent='🎙 Host check-in အချိန်ရောက်ပြီ — chat ကို နှုတ်ဆက်ပြီး gift ပေးသူတွေကို နာမည်ခေါ် ကျေးဇူးတင်ပါ (TikTok က ကိုယ်တိုင်ပါဝင်တဲ့ LIVE ကိုပဲ gift/reach အပြည့်ပေးတယ်)'; }
+  playSound('follow');
+},30000);
+
+/* ---------- init ---------- */
+renderGoal(); renderBattle(); renderBoard();
+window.TT={enqueue:enqueue,testEvent:testEvent,endBattleRound:endBattleRound,
+  state:function(){ return {goal:goal,battle:battle,board:board,combo:combo.count,queue:queue.length,processing:processing}; }};
+setTimeout(function(){
+  enqueue({type:'chat',name:'Timeline Tales',color:'#f59e0b',text:'မင်္ဂလာပါ! Rose ပို့ရင် စက်ဘီး စီးပြမယ် 🌹'});
+},600);
+window.__TT_READY=true;
+</script>
+</body>
+</html>
