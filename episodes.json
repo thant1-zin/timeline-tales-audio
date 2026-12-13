@@ -2623,6 +2623,53 @@
    "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
    "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၆",
    "title": "တပင်ရွှေထီး လုပ်ကြံခံရမှု"
+  },
+  {
+   "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep7.mp3",
+   "chapters": [
+    {
+     "startSec": 0,
+     "title": "နိဒါန်း"
+    },
+    {
+     "startSec": 68,
+     "title": "အနော်ရထာနဲ့ ပုဂံနန်းတော်"
+    },
+    {
+     "startSec": 259,
+     "title": "ကျန်စစ်သား ပြည်နှင်ခံရခြင်း"
+    },
+    {
+     "startSec": 459,
+     "title": "ပဲခူးနဲ့ မဏိစန္ဒာ"
+    },
+    {
+     "startSec": 659,
+     "title": "ပြည်နှင်ဘဝနဲ့ မြင်းထိန်း"
+    },
+    {
+     "startSec": 873,
+     "title": "စောလူမင်းနဲ့ ငယ်သူငယ်ချင်း"
+    },
+    {
+     "startSec": 1081,
+     "title": "မကွေးတိုက်ပွဲနဲ့ ဖမ်းဆီးခံရခြင်း"
+    },
+    {
+     "startSec": 1304,
+     "title": "ကျောက်ဆည်က စစ်သားစုဆောင်းခြင်း"
+    },
+    {
+     "startSec": 1534,
+     "title": "နန်းတက်ခြင်းနဲ့ အမွေအနှစ်"
+    }
+   ],
+   "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep7-cover.png",
+   "durationSec": 1789,
+   "id": 56,
+   "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
+   "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၇",
+   "title": "ကျန်စစ်သား၊ မဏိစန္ဒာနဲ့ စောလူမင်း"
   }
  ],
  "version": 1
