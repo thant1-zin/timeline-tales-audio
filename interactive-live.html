@@ -2,8 +2,12 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TikTok Interactive LIVE v2 — Timeline Tales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04101f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>TikTok Interactive LIVE v2.2 — Timeline Tales</title>
 <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -16,13 +20,24 @@
   body.allday{cursor:none}
   body.allday .panel{display:none}
   body.allday .app{grid-template-columns:1fr;padding:0;max-width:none}
-  body.allday .stage-wrap{height:100vh}
+  body.allday .stage-wrap{height:100dvh}
 
   /* ---------- STAGE ---------- */
   .stage-wrap{display:flex;align-items:flex-start;justify-content:center}
   .stage{position:relative;width:min(100%,calc((100vh - 32px)*9/16));aspect-ratio:9/16;max-height:calc(100vh - 32px);
     border-radius:22px;overflow:hidden;background:#06204a;box-shadow:0 18px 60px rgba(0,229,255,.18),0 0 0 1px rgba(0,229,255,.25);--u:4px}
-  body.allday .stage{width:min(100vw,calc(100vh*9/16));max-height:100vh;border-radius:0}
+  /* v2.2: all-day (phone screen-share) fills the WHOLE phone screen — no black bars.
+     TikTok letterboxes a 9:16 stage inside a taller phone screen, so stretch to 100dvh
+     and lift the action above TikTok's bottom chat/gift overlay (safe zone). */
+  body.allday .stage{width:100vw;height:100dvh;aspect-ratio:auto;max-height:none;border-radius:0}
+  body.allday .topbar{top:max(calc(var(--u)*4),env(safe-area-inset-top))}
+  body.allday .stage-title{top:33%}
+  body.allday .mascot{bottom:21%}
+  body.allday .vehicle{bottom:22.5%}
+  body.allday .bubble{bottom:calc(21% + var(--u)*34)}
+  body.allday .gift-toast{bottom:calc(var(--u)*27)}
+  body.allday .conn-pill{bottom:calc(var(--u)*30)}
+  body.allday .tapchip{bottom:calc(var(--u)*36.5)}
   .stage.shake{animation:shake .5s}
   @keyframes shake{0%,100%{transform:translate(0,0)}15%{transform:translate(-8px,3px) rotate(-.6deg)}30%{transform:translate(7px,-3px) rotate(.6deg)}45%{transform:translate(-6px,-2px)}60%{transform:translate(5px,2px)}75%{transform:translate(-3px,1px)}}
   .bg{position:absolute;inset:0;background:
@@ -260,7 +275,7 @@
       <div class="flash" id="flash"></div>
 
       <div class="topbar">
-        <div class="host"><div class="ava">🛕</div><div><b id="hostName">Timeline Tales</b><small id="hostHandle">@timelinetalesofficialmm</small></div></div>
+        <div class="host"><div class="ava">🛕</div><div><b id="hostName">Timeline Tales</b><small id="hostHandle">@tform223</small></div></div>
         <div class="viewers">👁 <span id="viewerCount">0</span></div>
         <div class="live-badge"><i></i>LIVE</div>
       </div>
@@ -438,10 +453,10 @@
       <p>TikFinity ကနေတစ်ဆင့် ချိတ်တယ်။ LIVE လွှင့်နေတုန်း username ထည့်ပြီး ချိတ်လိုက်ရင် gift / like / follow / chat / viewer ဝင်လာတာတွေ အကုန် v2 mechanic တွေနဲ့ အလိုအလျောက် အလုပ်လုပ်မယ်။ မချိတ်နိုင်ရင်လည်း Test Mode က ဆက်အလုပ်လုပ်တယ်။</p>
       <div class="row" style="margin-top:0">
         <input type="text" id="hostNameInput" placeholder="Host နာမည် (stage မှာပြမယ်)" maxlength="30" autocomplete="off">
-        <input type="text" id="hostHandleInput" placeholder="Main account @handle" maxlength="40" autocomplete="off">
+        <input type="text" id="hostHandleInput" placeholder="Main account @handle" maxlength="40" autocomplete="off" value="tform223">
       </div>
       <div class="row" style="margin-top:0">
-        <input type="text" id="ttUser" placeholder="Main account TikTok username (@ မပါ)" maxlength="40" autocomplete="off">
+        <input type="text" id="ttUser" placeholder="Main account TikTok username (@ မပါ)" maxlength="40" autocomplete="off" value="tform223">
         <button class="btn" id="connectBtn">ချိတ်မယ်</button>
         <button class="btn danger" id="disconnectBtn" hidden>ဖြုတ်မယ်</button>
       </div>
@@ -454,6 +469,7 @@
       <div class="toggles">
         <button class="btn ghost" id="soundBtn">🔊 အသံ: ဖွင့်ထား</button>
         <button class="btn ghost" id="stageOnlyBtn">🖥️ Stage ပဲ ပြမယ် (OBS အတွက်)</button>
+        <button class="btn ghost" id="fullscreenBtn">📱 Full Screen (browser bar ဖျောက်)</button>
         <button class="btn allday" id="allDayBtn">🌙 တစ်နေကုန် mode: ပိတ်ထား</button>
       </div>
       <div class="status" id="idleStatus"><i></i><span>Idle loop: gift မလာရင် စေတီလေး သူ့ဘာသာ လှုပ်ရှားပြမယ်</span></div>
@@ -462,6 +478,7 @@
       <p class="note"><b>TikTok စည်းမျဉ်း (အရေးကြီး):</b> လူမရှိဘဲ automation နဲ့ပဲ လည်နေတဲ့ LIVE ကို TikTok က inauthentic လို့ သတ်မှတ်ပြီး gift/reach လျှော့တာ၊ LIVE ပိတ်တာမျိုး လုပ်နိုင်တယ်။ ဒါကြောင့် — ① LIVE မစခင် <b>AI-generated label</b> ဖွင့်ပါ ② <b>mic ဖွင့်ပြီး ကိုယ်တိုင် စကားပြော host လုပ်ပါ</b> (စေတီလေးက ကပြမယ်၊ Thant က နှုတ်ဆက်မယ်) ③ ခဏထွက်ရင် <b>Pause LIVE</b> သုံးပါ၊ နာရီများစွာ ပစ်မထားပါနဲ့ ④ Real LIVE ချိတ်ထားချိန်မှာ <b>Auto Demo အလိုအလျောက် ပိတ်သွားမယ်</b> (viewer အတုတွေ တကယ့် LIVE ထဲ မဝင်အောင်)။</p>
       <p class="note"><b>Chat commands:</b> viewer တွေက chat မှာ <b>!red</b> (အနီအသင်း)၊ <b>!blue</b> (အပြာအသင်း) လို့ ရိုက်ပြီး အသင်း ကိုယ်တိုင် ရွေးနိုင်တယ် — မရွေးရင် ပထမ gift မှာ အလိုအလျောက် ချပေးမယ်။ <b>!dance</b> (ကပြမယ်)၊ <b>!car</b> (ကားစီးမယ်)၊ <b>!wave</b> (လက်ဝှေ့ယမ်းမယ်) လည်း ရတယ်။</p>
       <p class="note"><b>တစ်နေကုန် mode:</b> Test panel နဲ့ cursor ကို ဖျောက်ပြီး stage ပဲ အပြည့်ပြမယ်၊ idle loop + battle timer တွေ ဆက်လည်နေမယ်။ ပြန်ထွက်ချင်ရင် <b>Esc</b> နှိပ် ဒါမှမဟုတ် stage ကို <b>နှစ်ချက် နှိပ်</b> ပါ။</p>
+      <p class="note"><b>v2.2 ဖုန်း screen-share:</b> တစ်နေကုန် mode ဖွင့်လိုက်ရင် stage က ဖုန်း screen <b>အပြည့်</b> ပေါ်မယ် (အမည်းဘောင် မရှိတော့ဘူး)၊ browser bar လည်း full screen နဲ့ ပျောက်မယ်၊ mascot နဲ့ gift animation တွေက TikTok ရဲ့ အောက်ဘက် chat/gift နေရာအပေါ်မှာ ပေါ်အောင် မြှင့်ထားတယ်။ Username က <b>tform223</b> ကြိုထည့်ထားပြီးသား — ချိတ်မယ် တစ်ချက်ပဲ နှိပ်ရုံပဲ။</p>
     </section>
 
     <section class="card readme">
@@ -1170,12 +1187,27 @@ function requestWakeLock(){
 }
 function releaseWakeLock(){ if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock=null; } }
 var allDayBtn=document.getElementById('allDayBtn');
+function goFullscreen(){
+  var el=document.documentElement;
+  var req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(req){ try{ var p=req.call(el); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
+}
+function exitFullscreen(){
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    var ex=document.exitFullscreen||document.webkitExitFullscreen;
+    if(ex){ try{ ex.call(document); }catch(e){} }
+  }
+}
+document.getElementById('fullscreenBtn').addEventListener('click',function(){
+  if(document.fullscreenElement||document.webkitFullscreenElement) exitFullscreen();
+  else goFullscreen();
+});
 function setAllDay(on){
   allDayOn=on;
   document.body.classList.toggle('allday',on);
   allDayBtn.textContent=on?'🌙 တစ်နေကုန် mode: ဖွင့်ထား (Esc နဲ့ ထွက်)':'🌙 တစ်နေကုန် mode: ပိတ်ထား';
-  if(on){ requestWakeLock(); nextIdleDue=Math.min(nextIdleDue,Date.now()+20000); }
-  else{ releaseWakeLock(); setWakeStatus('','Wake lock: တစ်နေကုန် mode ဖွင့်မှ screen မအိပ်အောင် ကြိုးစားမယ်'); }
+  if(on){ requestWakeLock(); goFullscreen(); nextIdleDue=Math.min(nextIdleDue,Date.now()+20000); }
+  else{ releaseWakeLock(); exitFullscreen(); setWakeStatus('','Wake lock: တစ်နေကုန် mode ဖွင့်မှ screen မအိပ်အောင် ကြိုးစားမယ်'); }
   setTimeout(fitStage,60);
 }
 allDayBtn.addEventListener('click',function(){ setAllDay(!allDayOn); });
@@ -1317,7 +1349,7 @@ function applyHost(){
   var name=document.getElementById('hostNameInput').value.trim()||'Timeline Tales';
   var handle=document.getElementById('hostHandleInput').value.trim().replace(/^@/,'');
   document.getElementById('hostName').textContent=name;
-  document.getElementById('hostHandle').textContent=handle?('@'+handle):'@timelinetalesofficialmm';
+  document.getElementById('hostHandle').textContent=handle?('@'+handle):'@tform223';
   hostDisplayName=name;
   document.getElementById('aiHost').textContent=name;
   try{ localStorage.setItem('ttlive-host',JSON.stringify({name:name,handle:handle})); }catch(e){}
