@@ -2764,6 +2764,53 @@
       "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
       "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၉",
       "title": "စဉ့်ကူးမင်းနဲ့ ဘိုးတော်ဘုရား နန်းလုပွဲ"
+    },
+    {
+      "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep10.mp3",
+      "chapters": [
+        {
+          "startSec": 0,
+          "title": "နိဒါန်း"
+        },
+        {
+          "startSec": 84,
+          "title": "အလောင်းဘုရားနဲ့ သားတော် ခြောက်ပါး"
+        },
+        {
+          "startSec": 302,
+          "title": "နောင်တော်ကြီး နန်းတက်ခြင်း"
+        },
+        {
+          "startSec": 487,
+          "title": "မင်းခေါင် နော်ရထာ ပုန်ကန်မှု"
+        },
+        {
+          "startSec": 675,
+          "title": "တောင်ငူနဲ့ လန်နာ ပုန်ကန်မှုများ"
+        },
+        {
+          "startSec": 885,
+          "title": "နောင်တော်ကြီး ကွယ်လွန်ခြင်းနဲ့ ဆင်ဖြူရှင် နန်းတက်ခြင်း"
+        },
+        {
+          "startSec": 1076,
+          "title": "ဆင်ဖြူရှင်၏ စစ်ပွဲများနဲ့ အယုဒ္ဓယ အောင်ပွဲ"
+        },
+        {
+          "startSec": 1290,
+          "title": "စဉ့်ကူးမင်း နန်းတက်ခြင်းနဲ့ နန်းဆက်အစဉ် ပျက်ပြယ်ခြင်း"
+        },
+        {
+          "startSec": 1485,
+          "title": "စီးရီး သုံးသပ်ချက်နဲ့ ပိတ်သိမ်းခြင်း"
+        }
+      ],
+      "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep10-cover.png",
+      "durationSec": 1668,
+      "id": 59,
+      "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
+      "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၁၀",
+      "title": "အလောင်းဘုရား သားတော်များ နန်းလုပွဲ"
     }
   ],
   "version": 1
