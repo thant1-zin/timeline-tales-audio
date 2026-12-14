@@ -2717,6 +2717,53 @@
       "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
       "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၈",
       "title": "ရှင်စောပု"
+    },
+    {
+      "audio": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep9.mp3",
+      "chapters": [
+        {
+          "startSec": 0,
+          "title": "နိဒါန်း"
+        },
+        {
+          "startSec": 54,
+          "title": "အလောင်းဘုရား၏ ဆန္ဒနဲ့ ဆက်ခံမှု ပဋိပက္ခ"
+        },
+        {
+          "startSec": 214,
+          "title": "စဉ့်ကူးမင်း နန်းတက်ခြင်း"
+        },
+        {
+          "startSec": 382,
+          "title": "ထီးနန်း ခြိမ်းခြောက်သူများကို ရှင်းလင်းခြင်း"
+        },
+        {
+          "startSec": 553,
+          "title": "စစ်ပွဲများ ရပ်ဆိုင်းခြင်းနဲ့ နန်းတွင်း အခြေအနေ"
+        },
+        {
+          "startSec": 728,
+          "title": "နန်းတွင်း အုပ်စုကွဲမှုနဲ့ သုံးဦး နန်းလုပွဲ အစ"
+        },
+        {
+          "startSec": 888,
+          "title": "ဖောင်းကားစား မောင်မောင်၏ ခြောက်ရက် နန်းစံ"
+        },
+        {
+          "startSec": 1067,
+          "title": "ဗဒုံမင်းသား ဘိုးတော်ဘုရား နန်းတက်ခြင်း"
+        },
+        {
+          "startSec": 1251,
+          "title": "ဘိုးတော်ဘုရား၏ ၃၇ နှစ် နန်းစံနဲ့ အမွေအနှစ်"
+        }
+      ],
+      "cover": "https://raw.githubusercontent.com/thant1-zin/timeline-tales-audio/main/palace-intrigues-ep9-cover.png",
+      "durationSec": 1422,
+      "id": 58,
+      "series": "နန်းတွင်း အရှုပ်တော်ပုံများ",
+      "subtitle": "နန်းတွင်း အရှုပ်တော်ပုံများ • အပိုင်း ၉",
+      "title": "စဉ့်ကူးမင်းနဲ့ ဘိုးတော်ဘုရား နန်းလုပွဲ"
     }
   ],
   "version": 1
